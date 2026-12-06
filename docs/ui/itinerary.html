@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杭州 2 日：西湖环线、灵隐祈福与运河夜色</title>
+<style>
+:root{
+  --card:#ffffff;
+  --line:#eef1f6;
+  --line2:#e6eaf1;
+  --ink:#1f2430;
+  --ink2:#5b6472;
+  --muted:#98a2b3;
+  --blue:#2b6ef2;
+  --blue-d:#2560d8;
+  --blue-soft:#eef3ff;
+  --blue-line:#dbe6fb;
+  --purple:#8a5cf0;
+  --purple-soft:#f2ecfe;
+  --green:#17a06b;
+  --radius:14px;
+  --shadow-sm:0 1px 2px rgba(24,39,75,.05);
+  --shadow:0 8px 26px -12px rgba(24,39,75,.2);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);font-size:13px;line-height:1.6;background:#eef1f5;-webkit-font-smoothing:antialiased;
+  height:100vh;display:flex;flex-direction:column;overflow:hidden;
+}
+button{font-family:inherit;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#d7dde7;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#c3cbd8;background-clip:padding-box;border:2px solid transparent}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- topbar ---------- */
+.topbar{height:56px;flex:0 0 auto;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 18px;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:0 0 auto}
+.brand .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4b8dfd,#7a64f8);display:grid;place-items:center;color:#fff;box-shadow:0 5px 12px -6px rgba(80,100,240,.7)}
+.title-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+.trip-title{font-size:15px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-tag{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--blue-d);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:6px;padding:2px 7px;letter-spacing:.02em}
+.date-chip{display:inline-flex;align-items:center;gap:5px;color:var(--ink2);font-size:12.5px;border:1px solid var(--line2);background:#fff;cursor:pointer;padding:5px 9px;border-radius:8px;flex:0 0 auto}
+.date-chip:hover{background:#f6f8fb;border-color:var(--blue-line);color:var(--ink)}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.save-hint{font-size:12px;color:var(--muted)}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:8px;font-size:12.5px;font-weight:600;padding:7px 14px;cursor:pointer;transition:.14s}
+.btn:hover{background:#f6f8fb}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 14px -8px rgba(43,110,242,.8)}
+.btn-primary:hover{background:var(--blue-d);border-color:var(--blue-d)}
+
+/* ---------- body ---------- */
+.body{flex:1 1 auto;display:flex;gap:8px;padding:8px;min-height:0;overflow:hidden}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden;box-shadow:var(--shadow-sm)}
+.chat{flex:4 1 0;min-width:300px}
+.mid{flex:6 1 0;min-width:400px}
+.map{flex:0 1 45%;min-width:360px;position:relative;padding:0}
+
+/* ---------- chat ---------- */
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px 10px;flex:0 0 auto}
+.ai-title{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700}
+.ai-title .spark{color:var(--blue)}
+.mini-more{border:0;background:transparent;color:#9aa4b2;cursor:pointer;font-size:15px;letter-spacing:1px;padding:2px 5px;border-radius:6px}
+.mini-more:hover{background:#f4f6fa}
+.chat-scroll{flex:1 1 auto;overflow:auto;padding:0 15px 14px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;font-size:13px;line-height:1.7}
+.msg.user{align-self:flex-end;background:var(--blue);color:#fff;padding:9px 13px;border-radius:14px 14px 3px 14px}
+.msg.ai{align-self:flex-start;background:#f4f6fa;color:#333b47;padding:11px 13px;border-radius:14px 14px 14px 3px}
+.msg.ai p{margin:0}
+.msg-actions{display:flex;gap:8px;margin-top:9px}
+.msg-actions button{border:1px solid var(--line2);background:#fff;border-radius:8px;font-size:12px;color:var(--blue-d);font-weight:600;padding:5px 11px;cursor:pointer}
+.msg-actions button:hover{background:var(--blue-soft);border-color:var(--blue-line)}
+.tips-title{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;margin:0 0 9px}
+.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.tips li{font-size:12.5px;line-height:1.7;color:#3d4653}
+.tips li b{color:var(--ink);font-weight:700}
+.gen-time{font-size:11.5px;color:#aab3c0}
+.quick-ask{font-size:13px;font-weight:600;color:var(--ink);margin-top:2px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.qchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);background:#fff;border-radius:9px;padding:7px 12px;font-size:12.5px;color:var(--ink);cursor:pointer;transition:.14s}
+.qchip:hover{border-color:var(--blue-line);background:var(--blue-soft)}
+.chat-input{flex:0 0 auto;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.input-box{display:flex;align-items:center;gap:8px;background:#f5f7fa;border:1px solid var(--line2);border-radius:10px;padding:6px 6px 6px 12px}
+.input-box input{flex:1 1 auto;border:0;background:transparent;outline:none;font-size:12.5px;color:var(--ink);font-family:inherit;min-width:0}
+.input-box input::placeholder{color:var(--muted)}
+.send-btn{width:32px;height:32px;flex:0 0 auto;border-radius:8px;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+.send-btn:hover{background:var(--blue-d)}
+
+/* ---------- middle ---------- */
+.mid-head{display:flex;align-items:center;gap:22px;padding:13px 16px 0;flex:0 0 auto}
+.tm-tab{border:0;background:transparent;padding:6px 0 11px;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;position:relative}
+.tm-tab.active{color:var(--ink)}
+.tm-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2.5px;border-radius:2px;background:var(--blue)}
+.day-tabs{display:flex;align-items:center;gap:8px;padding:8px 16px 10px;flex:0 0 auto;overflow-x:auto;border-bottom:1px solid var(--line)}
+.dtab{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:6px 14px;font-size:12.5px;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.14s;flex:0 0 auto}
+.dtab:hover{border-color:var(--blue-line)}
+.dtab.active{background:#20242e;border-color:#20242e;color:#fff;font-weight:600}
+.dtab-add{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:17px;cursor:pointer;display:grid;place-items:center;margin-left:auto;box-shadow:0 5px 12px -5px rgba(43,110,242,.8)}
+.mid-scroll{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:14px 18px 24px}
+
+/* overview */
+.mid-h{font-size:17px;font-weight:800;margin:2px 0 12px}
+.ov-card{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin-bottom:10px;position:relative;background:#fff}
+.ov-card::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--blue)}
+.ov-card.d2::before{background:var(--purple)}
+.ov-card h4{margin:0 0 6px;font-size:14px;font-weight:700;padding-left:8px}
+.ov-card p{margin:0;padding-left:8px;font-size:12.5px;line-height:1.7;color:#5b6472}
+.ov-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 22px}
+.stat{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fbfcfe}
+.stat .k{font-size:11.5px;color:var(--muted)}
+.stat .v{font-size:14px;font-weight:700;margin-top:3px;white-space:nowrap}
+
+/* day block + timeline */
+.day-block{margin-bottom:24px;scroll-margin-top:8px}
+.db-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.db-date{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.db-title{font-size:15px;font-weight:700}
+.db-actions{display:flex;gap:6px;flex:0 0 auto}
+.db-act{border:1px solid var(--line2);background:#fff;border-radius:7px;font-size:11.5px;color:var(--ink2);padding:4px 9px;cursor:pointer;white-space:nowrap}
+.db-act:hover{border-color:var(--blue-line);color:var(--ink)}
+.db-act.danger:hover{border-color:#f4caca;color:#d64545}
+
+.station{display:flex;gap:11px}
+.rail{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;width:26px}
+.rail .num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:0 0 auto;box-shadow:0 3px 8px -3px rgba(24,39,75,.35)}
+.day-block.d1 .num{background:var(--blue)}
+.day-block.d2 .num{background:var(--purple)}
+.rail .vline{flex:1 1 auto;width:2px;background:#e4e9f1;margin:3px 0;min-height:14px}
+.st-body{flex:1 1 auto;min-width:0;padding-bottom:4px}
+.st-card{border:1px solid var(--line2);border-radius:11px;padding:10px 12px;background:#fff;transition:.14s}
+.st-card:hover{border-color:var(--blue-line);box-shadow:0 4px 14px -8px rgba(24,39,75,.2)}
+.st-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st-time{font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.st-name{font-size:13.5px;font-weight:700;color:var(--ink)}
+.st-cat{font-size:11px;font-weight:600;color:var(--blue-d);background:var(--blue-soft);border-radius:5px;padding:1px 6px}
+.day-block.d2 .st-cat{color:#6a3fd0;background:var(--purple-soft)}
+.st-more{margin-left:auto;border:0;background:transparent;color:#9aa4b2;cursor:pointer;font-size:14px;letter-spacing:1px;padding:0 2px;border-radius:5px}
+.st-more:hover{background:#f4f6fa}
+.st-desc{font-size:12px;color:#6b7482;margin-top:5px;line-height:1.6}
+.st-meta{display:flex;gap:12px;margin-top:7px;font-size:11.5px;color:var(--ink2)}
+.st-meta b{font-weight:700;color:var(--ink)}
+.transport-line{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);padding:6px 0 6px 2px}
+.transport-line .ti{color:#9aa4b2;display:grid;place-items:center}
+.transport-line .dash{width:16px;height:1px;background:#dfe4ec}
+.add-stop{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1px dashed #cdd6e3;background:#fbfcfe;border-radius:10px;color:var(--blue-d);font-size:12.5px;font-weight:600;padding:9px;cursor:pointer;margin-top:6px}
+.add-stop:hover{border-color:var(--blue);background:var(--blue-soft)}
+.day-free{font-size:12px;color:var(--muted);padding:6px 0 2px 2px;font-style:normal}
+
+/* arrival card */
+.arrive{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;margin-top:6px}
+.arrive-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.arrive-title{font-size:15px;font-weight:800}
+.arrive-hint{font-size:11.5px;color:var(--muted)}
+.arrive-stats{display:flex;align-items:center;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fbfcfe}
+.as-item{flex:1;text-align:center;padding:13px 8px}
+.as-item + .as-item{border-left:1px solid var(--line2)}
+.as-item .num{font-size:17px;font-weight:800;color:var(--ink);white-space:nowrap}
+.as-item .num small{font-size:11px;font-weight:600;color:var(--ink2);margin-left:1px}
+.as-item .lbl{font-size:11px;color:var(--muted);margin-top:2px}
+.arrive-note{font-size:11.5px;color:var(--muted);margin-top:10px}
+.arrive-empty{margin-top:16px;border:1px dashed #cdd6e3;border-radius:12px;padding:14px 16px;background:#fbfcfe}
+.arrive-empty .ae-cap{font-size:11px;color:var(--muted);margin-bottom:6px}
+.arrive-empty p{margin:0 0 8px;font-size:12.5px;color:#5b6472}
+.arrive-empty .link-btn{border:0;background:transparent;color:var(--blue-d);font-weight:700;font-size:12.5px;cursor:pointer;padding:0}
+.arrive-empty .link-btn:hover{text-decoration:underline}
+
+/* weather + budget pane */
+.wb-section{margin-bottom:26px}
+.wb-h{font-size:16px;font-weight:800;margin:4px 0 12px}
+.weather-title{font-size:13px;font-weight:700;margin-bottom:10px}
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.wx{border:1px solid var(--line2);border-radius:11px;padding:12px 8px;text-align:center;background:#fff}
+.wx .wd{font-size:11.5px;color:var(--muted)}
+.wx .wdate{font-size:12.5px;font-weight:700;margin-top:1px}
+.wx .wicon{margin:8px auto 6px;width:34px;height:34px;display:grid;place-items:center}
+.wx .wtxt{font-size:12px;color:var(--ink2)}
+.wx .wtemp{font-size:12.5px;font-weight:700;margin-top:3px;white-space:nowrap}
+.wx .wtemp small{font-weight:500;color:var(--ink2)}
+.weather-note{font-size:11.5px;color:var(--muted);margin-top:10px}
+.budget-total{font-size:14px;font-weight:700;margin-bottom:14px}
+.budget-total b{font-size:20px;font-weight:800;color:var(--ink);margin-left:2px}
+.budget-row{margin-bottom:13px}
+.budget-line{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px}
+.budget-line .bl-k{color:var(--ink2)}
+.budget-line .bl-v{font-weight:700;font-variant-numeric:tabular-nums}
+.bar-track{height:9px;border-radius:6px;background:#eef2f8;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;background:var(--blue)}
+
+/* ---------- map ---------- */
+.map-controls{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 24px);z-index:5}
+.map-tabs{display:flex;gap:4px;flex-wrap:wrap;max-width:100%}
+.mtab{display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.97);border:1px solid var(--line2);border-radius:8px;padding:7px;color:var(--ink);box-shadow:var(--shadow-sm);cursor:pointer;transition:.14s}
+.mtab:hover{border-color:var(--blue-line);box-shadow:0 2px 10px -3px rgba(24,39,75,.18)}
+.mtab .mi{display:grid;place-items:center;line-height:0}
+.map-second{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.seg{display:inline-flex;background:rgba(255,255,255,.97);border:1px solid var(--line2);border-radius:8px;padding:2px;box-shadow:var(--shadow-sm)}
+.seg button{border:0;background:transparent;border-radius:6px;padding:5px 11px;font-size:12px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--blue);color:#fff;font-weight:600}
+.seg.day button.on{background:#20242e}
+.map-canvas{position:absolute;inset:0;overflow:hidden;border-radius:12px;background:#f7fbfe}
+.map-canvas svg{width:100%;height:100%;display:block}
+.pin{cursor:pointer}
+.pin circle{transition:opacity .2s}
+.pin .pin-label{font-size:11px;fill:#3a4150;font-weight:600;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+.pin .hit{fill:transparent}
+.map-canvas.show-d1 .pin-d2,.map-canvas.show-d2 .pin-d1{opacity:.4}
+.map-canvas.show-d1 .route-d2,.map-canvas.show-d2 .route-d1{opacity:.35}
+.route{transition:opacity .2s}
+
+.ctrl{position:absolute;right:12px;background:rgba(255,255,255,.97);border:1px solid var(--line2);border-radius:10px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;overflow:hidden;z-index:5}
+.ctrl-2{bottom:20px}
+.ctrl button{width:36px;height:36px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;color:#54606f}
+.ctrl button:hover{background:#f2f5f9}
+.ctrl .sep{height:1px;background:var(--line)}
+
+.map-attr{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;z-index:5;font-size:11px;color:#7b8697}
+.gaode{display:inline-flex;align-items:center;gap:3px;font-weight:800;font-size:12px;color:#1976d2;letter-spacing:.02em}
+.gaode .gpin{width:12px;height:12px;border-radius:50% 50% 50% 0;background:#1976d2;transform:rotate(-45deg);display:inline-block}
+
+/* place card */
+.place-card{position:absolute;left:12px;bottom:36px;width:262px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 14px 34px -12px rgba(24,39,75,.35);z-index:6;display:none;overflow:hidden}
+.place-card.show{display:block}
+.pc-top{display:flex;gap:10px;padding:11px 12px 4px}
+.pc-img{width:64px;height:64px;flex:0 0 auto;border-radius:9px;background:linear-gradient(135deg,#e8eef6,#dbe6f2);display:grid;place-items:center;color:#93a2b6}
+.pc-body{min-width:0;flex:1}
+.pc-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.pc-rating{font-size:11.5px;font-weight:700;color:#f5a623}
+.pc-sub{font-size:11.5px;color:var(--ink2);margin-top:3px}
+.pc-sub span + span::before{content:"·";margin:0 5px;color:#c3ccd8}
+.pc-addr{font-size:11.5px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-actions{display:flex;gap:8px;padding:9px 12px 11px}
+.pc-actions button{flex:1;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;font-size:12px;font-weight:600;padding:7px;cursor:pointer}
+.pc-actions .ghost{background:#fff;color:var(--blue-d)}
+.pc-close{position:absolute;top:8px;right:8px;width:20px;height:20px;border:0;background:transparent;color:#aab3c0;cursor:pointer;font-size:14px;line-height:1}
+
+/* menus */
+.menu{position:fixed;z-index:80;background:#fff;border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 30px -12px rgba(24,39,75,.4);padding:5px;display:none;min-width:120px}
+.menu.show{display:block}
+.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:7px 10px;font-size:12.5px;color:var(--ink);cursor:pointer}
+.menu button:hover{background:#f4f6fa}
+.menu button.danger{color:#d64545}
+
+/* ---------- editor modal (settings-like) ---------- */
+.settings-mask{position:fixed;inset:0;z-index:60;background:rgba(17,22,32,.42);display:none}
+.settings-mask.open{display:block}
+.modal{position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(440px,calc(100vw - 28px));max-height:82vh;background:#fff;border:1px solid var(--line2);
+  border-radius:16px;box-shadow:0 30px 70px -24px rgba(24,39,75,.5);display:none;flex-direction:column;overflow:hidden}
+.modal.open{display:flex;animation:modalpop .18s ease-out}
+.modal.wide{width:min(480px,calc(100vw - 28px))}
+@keyframes modalpop{from{opacity:0;transform:translate(-50%,-50%) translateY(-8px)}to{opacity:1;transform:translate(-50%,-50%)}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:16px 20px 13px;border-bottom:1px solid var(--line)}
+.modal-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.2px}
+.modal-head p{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.modal-close{width:30px;height:30px;flex:0 0 auto;border:1px solid var(--line2);background:#fff;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:#5a6472;transition:.14s}
+.modal-close:hover{background:#f4f6fa;border-color:var(--blue-line);color:var(--blue-d)}
+.modal-body{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 20px 4px}
+.frow{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;margin-bottom:11px}
+.frow.top{align-items:flex-start}
+.frow:last-child{margin-bottom:0}
+.frow > label{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.4}
+.frow .unit{font-size:12px;color:var(--muted);flex:0 0 auto}
+.input{width:100%;border:1px solid var(--line2);border-radius:9px;padding:8px 11px;font-size:12.5px;color:var(--ink);background:#fbfcfe;font-family:inherit;outline:none;transition:border-color .16s,box-shadow .16s,background .16s}
+.input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,110,242,.1);background:#fff}
+.input::placeholder{color:var(--muted)}
+textarea.input{resize:vertical;min-height:58px;line-height:1.6}
+.num-wrap{display:flex;align-items:center;gap:8px}
+.num-wrap .input{flex:1 1 auto}
+.modal-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:#fcfdff}
+.btn-outline{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;transition:.16s;white-space:nowrap}
+.btn-outline:hover{background:var(--blue-soft)}
+.btn-confirm{border:0;border-radius:9px;padding:8px 18px;font-size:13px;font-weight:600;background:var(--blue);color:#fff;cursor:pointer;transition:.16s;white-space:nowrap}
+.btn-confirm:hover{background:var(--blue-d)}
+.spin{animation:spin 1s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* move-to-day panel */
+.move-pop{position:fixed;z-index:80;width:184px;background:#fff;border:1px solid var(--line2);border-radius:11px;box-shadow:0 14px 34px -12px rgba(24,39,75,.42);padding:5px;display:none}
+.move-pop.show{display:block}
+.move-pop button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;border-radius:7px;padding:8px 10px;font-size:12.5px;color:var(--ink);cursor:pointer}
+.move-pop button:hover{background:#f4f6fa}
+.move-pop button:disabled{color:var(--muted);cursor:default;background:transparent}
+.move-pop button .ck{width:14px;color:var(--blue);display:grid;place-items:center;flex:0 0 auto;opacity:0}
+.move-pop button.cur .ck{opacity:1}
+.move-pop .mp-sep{height:1px;background:var(--line);margin:4px 6px}
+.move-pop button.add{color:var(--blue-d);font-weight:600}
+
+/* add-stop search modal */
+.search-head{display:flex;gap:8px;align-items:center;padding:2px 0 12px}
+.search-input{flex:1 1 auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#f7f9fc;border-radius:10px;padding:8px 11px}
+.search-input input{flex:1 1 auto;border:0;background:transparent;outline:none;font-size:12.5px;color:var(--ink);font-family:inherit;min-width:0}
+.search-input input::placeholder{color:var(--muted)}
+.cat-tabs{display:flex;gap:6px;padding:0 0 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cat-tab{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:5px 13px;font-size:12px;color:var(--ink2);cursor:pointer;transition:.14s}
+.cat-tab:hover{border-color:var(--blue-line)}
+.cat-tab.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.results{padding:6px 0 2px;display:flex;flex-direction:column}
+.res-row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-radius:10px;cursor:pointer;transition:background .12s}
+.res-row:hover{background:#f5f8ff}
+.res-body{min-width:0;flex:1 1 auto}
+.res-name{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-addr{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-cat{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--blue-d);background:var(--blue-soft);border-radius:6px;padding:2px 8px}
+.res-add{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--blue);border:1px solid var(--blue);border-radius:7px;padding:4px 11px;background:#fff}
+.res-row.added{opacity:.55;cursor:default}
+.res-row.added:hover{background:transparent}
+.res-row.added .res-add{color:var(--muted);border-color:var(--line2);background:#f4f6fa}
+.res-state{display:flex;align-items:center;gap:8px;padding:20px 10px;font-size:12.5px;color:var(--muted);justify-content:center}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:#20242e;color:#fff;font-size:13px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.24s;z-index:90;box-shadow:0 12px 30px -10px rgba(0,0,0,.4);max-width:80vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" title="返回首页">
+    <span class="logo" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 15c3-4 5 2 8-2s4 1 8-3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="8" r="1.5" fill="#fff"/></svg></span>
+  </a>
+  <div class="title-wrap">
+    <span class="trip-title">杭州 2 日：西湖环线、灵隐祈福与运河夜色</span>
+    <span class="ai-tag">AI规划</span>
+    <button class="date-chip" id="dateChip" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>12月8日 – 12月9日</button>
+  </div>
+  <div class="top-right">
+    <span class="save-hint">已自动保存 14:32</span>
+    <button class="btn" id="replanBtn" type="button">重新规划</button>
+    <button class="btn btn-primary" id="doneBtn" type="button">完成</button>
+  </div>
+</header>
+
+<div class="body">
+  <!-- LEFT: AI assistant -->
+  <section class="col chat">
+    <div class="chat-head">
+      <span class="ai-title"><span class="spark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7z" fill="currentColor"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></svg></span>AI小助手</span>
+      <button class="mini-more" type="button" aria-label="更多">···</button>
+    </div>
+    <div class="chat-scroll">
+      <div class="msg user">第二天想轻松一点</div>
+      <div class="msg ai">
+        <p>好的，我已经把雷峰塔调整到第一天 16:00，第二天只保留上午的中国京杭大运河博物馆和小河直街，下午给你留空，方便慢慢逛、随时歇脚。</p>
+        <div class="msg-actions">
+          <button type="button" class="demo">查看改动</button>
+          <button type="button" class="demo">撤销</button>
+        </div>
+      </div>
+      <div>
+        <div class="tips-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-3.5 10.9c.7.5 1 1.2 1 2V17h5v-1.1c0-.8.3-1.5 1-2A6 6 0 0012 3z" stroke="#2b6ef2" stroke-width="1.6"/><path d="M9.5 20h5" stroke="#2b6ef2" stroke-width="1.6" stroke-linecap="round"/></svg>出行贴士</div>
+        <ul class="tips">
+          <li><b>🧣 保暖：</b>十二月杭州湿冷，早晚温差大，西湖边风尤其明显，围巾、手套和一件防风外套要带上，走湖边记得护好头颈。</li>
+          <li><b>🎫 预约：</b>灵隐寺、雷峰塔周末人多，建议提前在官方渠道预约；飞来峰与灵隐寺分开售票，进寺另需香花券。</li>
+          <li><b>🚌 交通：</b>西湖景区节假日实行交通管制，优先地铁 + 步行；环湖建议租辆自行车，去灵隐可坐公交 7 路。</li>
+          <li><b>🍜 吃什么：</b>河坊街边逛边吃尝杭式小吃，正餐别错过片儿川、东坡肉和龙井虾仁，运河边的小河直街适合慢慢吃顿本帮菜。</li>
+        </ul>
+      </div>
+      <div class="gen-time">以上内容由 AI 于 12 月 6 日生成</div>
+      <div>
+        <div class="quick-ask">继续调整</div>
+        <div class="quick-chips">
+          <button class="qchip demo" type="button">第一天早点出发</button>
+          <button class="qchip demo" type="button">找一个靠近西湖的酒店</button>
+          <button class="qchip demo" type="button">雨天怎么调整</button>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <div class="input-box">
+        <input type="text" id="chatInput" placeholder="想怎么调整行程，直接告诉我" aria-label="输入">
+        <button class="send-btn" id="sendBtn" type="button" aria-label="发送"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-8-6 16-3.2-6.2z" fill="currentColor"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIDDLE: itinerary -->
+  <section class="col mid">
+    <div class="mid-head">
+      <button class="tm-tab active" data-tab="itin" type="button">行程详情</button>
+      <button class="tm-tab" data-tab="wb" type="button">天气与预算</button>
+    </div>
+
+    <div class="day-tabs" id="dayTabs"></div>
+
+    <div class="mid-scroll" id="midScroll">
+      <!-- itinerary pane -->
+      <div id="paneItin">
+        <div id="overview">
+          <h2 class="mid-h">总览</h2>
+          <div class="ov-card">
+            <h4>第 1 天 · 西湖环线与南山路</h4>
+            <p>断桥残雪 → 平湖秋月茶楼 → 灵隐寺 → 雷峰塔 → 河坊街</p>
+          </div>
+          <div class="ov-card d2">
+            <h4>第 2 天 · 运河晨雾与老街慢走</h4>
+            <p>中国京杭大运河博物馆 → 小河直街 → 拱宸桥</p>
+          </div>
+          <div class="ov-stats">
+            <div class="stat"><div class="k">天气</div><div class="v" style="color:var(--blue-d)">多云 3~11℃</div></div>
+            <div class="stat"><div class="k">预算</div><div class="v">¥873 / 人</div></div>
+            <div class="stat"><div class="k">站点</div><div class="v">共 8 站</div></div>
+          </div>
+        </div>
+
+        <div id="dayList"></div>
+
+        <!-- Arrival -->
+        <div class="arrive">
+          <div class="arrive-head">
+            <div class="arrive-title">如何从苏州到杭州</div>
+            <div class="arrive-hint">设置出发地后自动给出</div>
+          </div>
+          <div class="arrive-stats">
+            <div class="as-item"><div class="num">约 1 小时 58 分</div><div class="lbl">自驾用时</div></div>
+            <div class="as-item"><div class="num">151<small>公里</small></div><div class="lbl">里程</div></div>
+            <div class="as-item"><div class="num">约 ¥69</div><div class="lbl">过路费</div></div>
+          </div>
+          <div class="arrive-note">以高速为主，收费路段约 134 公里。</div>
+        </div>
+
+        <div class="arrive-empty">
+          <div class="ae-cap">示例：尚未设置出发地时</div>
+          <p>设置出发地后，自动给出自驾用时、里程和过路费。</p>
+          <button class="link-btn demo" type="button">设置出发地</button>
+        </div>
+      </div>
+
+      <!-- weather + budget pane -->
+      <div id="paneWB" style="display:none">
+        <div class="wb-section">
+          <h2 class="wb-h">天气</h2>
+          <div class="weather-title">杭州 · 未来 4 天预报</div>
+          <div class="weather-grid">
+            <div class="wx"><div class="wd">周日</div><div class="wdate">12月6日</div><div class="wicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M7 16a4 4 0 01-.5-7.97A5 5 0 0116 9a3.5 3.5 0 01-.5 7H7z" fill="#cfd8e3"/><path d="M9 18.5l-1 2M12.5 18.5l-1 2M16 18.5l-1 2" stroke="#5b8dfb" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="wtxt">小雨</div><div class="wtemp">7<small>~11℃</small></div></div>
+            <div class="wx"><div class="wd">周一</div><div class="wdate">12月7日</div><div class="wicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M7 16a4 4 0 01-.5-7.97A5 5 0 0116 9a3.5 3.5 0 01-.5 7H7z" fill="#cfd8e3"/><path d="M9 18.5l-1 2M12.5 18.5l-1 2M16 18.5l-1 2" stroke="#5b8dfb" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="wtxt">小雨</div><div class="wtemp">5<small>~9℃</small></div></div>
+            <div class="wx"><div class="wd">周二</div><div class="wdate">12月8日</div><div class="wicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><circle cx="8" cy="9" r="3" fill="#f5c451"/><path d="M9 17a4 4 0 01-.5-7.97A5 5 0 0118 10a3.5 3.5 0 01-.5 7H9z" fill="#dfe6ef"/></svg></div><div class="wtxt">多云</div><div class="wtemp">3<small>~11℃</small></div></div>
+            <div class="wx"><div class="wd">周三</div><div class="wdate">12月9日</div><div class="wicon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M7 16a4 4 0 01-.5-7.97A5 5 0 0116 9a3.5 3.5 0 01-.5 7H7z" fill="#cfd8e3"/><path d="M9 18.5l-1 2M12.5 18.5l-1 2M16 18.5l-1 2" stroke="#5b8dfb" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="wtxt">小雨</div><div class="wtemp">3<small>~9℃</small></div></div>
+          </div>
+          <div class="weather-note">高德只提供 4 天内的预报，更远的日期会显示常年气候参考。</div>
+        </div>
+
+        <div class="wb-section">
+          <h2 class="wb-h">预算明细</h2>
+          <div class="budget-total">总计<b>¥873</b> / 人</div>
+          <div class="budget-row">
+            <div class="budget-line"><span class="bl-k">门票</span><span class="bl-v">¥115</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:28.75%;background:#7aa9f7"></div></div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-line"><span class="bl-k">餐饮</span><span class="bl-v">¥358</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:89.5%;background:#4b8dfd"></div></div>
+          </div>
+          <div class="budget-row">
+            <div class="budget-line"><span class="bl-k">住宿</span><span class="bl-v">¥400</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:#2b6ef2"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: map -->
+  <section class="col map">
+    <div class="map-controls">
+      <div class="map-tabs" id="mapTabs">
+        <button class="mtab" type="button" title="景点" aria-label="景点"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 18l5-12 4 6 3-4 6 10z" fill="#2fae7a"/></svg></span><span class="sr-only">景点</span></button>
+        <button class="mtab" type="button" title="酒店" aria-label="酒店"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M3 15v-3a2 2 0 012-2h14a2 2 0 012 2v3M3 15h18M6 15v3M18 15v3" stroke="#2b6ef2" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M5 10V8a2 2 0 012-2h10a2 2 0 012 2v2" stroke="#2b6ef2" stroke-width="1.7" fill="none"/></svg></span><span class="sr-only">酒店</span></button>
+        <button class="mtab" type="button" title="美食" aria-label="美食"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 3v8M6 11c0 4 2 6 4 10M16 3c-2 0-3 3-3 6s2 4 3 4 3-1 3-4-1-6-3-6zM16 13v8" stroke="#f5893d" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span><span class="sr-only">美食</span></button>
+        <button class="mtab" type="button" title="购物" aria-label="购物"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 8h10l1 12H6z" fill="none" stroke="#e866a6" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 8a2.5 2.5 0 015 0" stroke="#e866a6" stroke-width="1.7" fill="none"/></svg></span><span class="sr-only">购物</span></button>
+        <button class="mtab" type="button" title="机场" aria-label="机场"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M2 13l20-7-8 20-2.6-8.4z" fill="#7a64f8"/></svg></span><span class="sr-only">机场</span></button>
+        <button class="mtab" type="button" title="火车站" aria-label="火车站"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3.4" fill="none" stroke="#4b6cf5" stroke-width="1.7"/><path d="M5 10h14M9 20l-2 2M15 20l2 2" stroke="#4b6cf5" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1.1" fill="#4b6cf5"/><circle cx="15" cy="13.5" r="1.1" fill="#4b6cf5"/></svg></span><span class="sr-only">火车站</span></button>
+        <button class="mtab" type="button" title="收藏" aria-label="收藏"><span class="mi"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A3.9 3.9 0 0112 7a3.9 3.9 0 017 3.5C19 15.4 12 20 12 20z" fill="#e5484d"/></svg></span><span class="sr-only">收藏</span></button>
+      </div>
+
+      <div class="map-second">
+        <div class="seg day" id="mapDaySeg">
+          <button class="on" data-day="1" type="button">第 1 天</button>
+          <button data-day="2" type="button">第 2 天</button>
+        </div>
+        <div class="seg mode" id="mapModeSeg">
+          <button class="on" data-mode="walk" type="button">步行</button>
+          <button data-mode="bus" type="button">公交</button>
+          <button data-mode="drive" type="button">驾车</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-canvas" id="mapCanvas" aria-label="杭州西湖与运河地图示意">
+      <svg viewBox="0 0 440 1000" preserveAspectRatio="xMidYMid meet">
+        <!-- base land -->
+        <rect width="440" height="1000" fill="#f7fbfe"/>
+        <!-- 西溪湿地 -->
+        <path d="M38,168 C78,144 150,150 165,196 C178,236 145,270 94,266 C52,262 30,214 38,168 Z" fill="#c9eed9"/>
+        <!-- 西山 / 灵隐山林 -->
+        <path d="M18,398 C70,372 122,392 128,452 C133,512 92,552 52,536 C18,522 8,452 18,398 Z" fill="#d8efdf"/>
+        <!-- 西湖 -->
+        <path d="M120,382 C172,362 252,360 300,394 C338,420 342,482 320,542 C298,604 220,634 164,612 C110,592 86,520 92,456 C96,412 100,394 120,382 Z" fill="#cfe8fa"/>
+        <!-- 京杭大运河 -->
+        <path d="M312,104 C292,176 272,250 254,322" stroke="#cfe8fa" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M254,322 C246,352 244,372 246,392" stroke="#cfe8fa" stroke-width="15" fill="none" stroke-linecap="round"/>
+        <!-- roads -->
+        <g stroke="#e7edf3" stroke-width="2.5" fill="none">
+          <path d="M120,300 C200,320 280,320 350,300"/>
+          <path d="M150,700 C210,700 280,700 340,688"/>
+        </g>
+
+        <!-- routes -->
+        <polyline class="route route-d1" points="230,360 140,392 66,486 210,656 300,596" fill="none" stroke="#2b6ef2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <polyline class="route route-d2" points="150,175 265,150 358,188" fill="none" stroke="#8a5cf0" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- water/district labels -->
+        <text x="205" y="508" text-anchor="middle" font-size="15" fill="#5b82a8" font-weight="700" style="letter-spacing:.15em">西湖</text>
+        <text x="300" y="240" text-anchor="middle" font-size="11" fill="#5b82a8" font-weight="600" transform="rotate(72 300 240)" style="letter-spacing:.1em">京杭大运河</text>
+        <text x="94" y="210" text-anchor="middle" font-size="11" fill="#4c9166" font-weight="600" style="letter-spacing:.06em">西溪湿地</text>
+
+        <!-- Day 2 pins (north / canal, purple) -->
+        <g class="pin pin-d2" data-name="中国京杭大运河博物馆" data-cat="景点" data-price="免费" data-hours="09:00–16:30" data-addr="拱墅区运河文化广场" transform="translate(150,175)">
+          <circle class="hit" r="20"/><circle r="12" fill="#8a5cf0" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text><text x="16" y="4" class="pin-label">运河博物馆</text>
+        </g>
+        <g class="pin pin-d2" data-name="小河直街" data-cat="景点" data-price="免费" data-hours="全天开放" data-addr="拱墅区小河直街" transform="translate(265,150)">
+          <circle class="hit" r="20"/><circle r="12" fill="#8a5cf0" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text><text x="16" y="4" class="pin-label">小河直街</text>
+        </g>
+        <g class="pin pin-d2" data-name="拱宸桥" data-cat="景点" data-price="免费" data-hours="全天开放" data-addr="拱墅区桥弄街" transform="translate(358,188)">
+          <circle class="hit" r="20"/><circle r="12" fill="#8a5cf0" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text><text x="-16" y="4" text-anchor="end" class="pin-label">拱宸桥</text>
+        </g>
+
+        <!-- Day 1 pins (West Lake, blue) -->
+        <g class="pin pin-d1" data-name="断桥残雪" data-cat="景点" data-price="免费" data-hours="全天开放" data-addr="西湖区北山街" transform="translate(230,360)">
+          <circle class="hit" r="20"/><circle r="12" fill="#2b6ef2" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1</text><text x="16" y="4" class="pin-label">断桥残雪</text>
+        </g>
+        <g class="pin pin-d1" data-name="平湖秋月茶楼" data-cat="美食" data-price="人均 ¥65" data-hours="09:00–21:00" data-addr="西湖区孤山路" transform="translate(140,392)">
+          <circle class="hit" r="20"/><circle r="12" fill="#2b6ef2" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">2</text><text x="-16" y="4" text-anchor="end" class="pin-label">平湖秋月茶楼</text>
+        </g>
+        <g class="pin pin-d1" data-name="灵隐寺" data-cat="景点" data-price="门票 ¥45" data-hours="07:30–18:00" data-addr="西湖区法云弄1号" transform="translate(66,486)">
+          <circle class="hit" r="20"/><circle r="12" fill="#2b6ef2" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">3</text><text x="16" y="4" class="pin-label">灵隐寺</text>
+        </g>
+        <g class="pin pin-d1" data-name="雷峰塔" data-cat="景点" data-price="门票 ¥40" data-hours="08:00–20:00" data-addr="西湖区南山路15号" transform="translate(210,656)">
+          <circle class="hit" r="20"/><circle r="12" fill="#2b6ef2" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">4</text><text x="16" y="4" class="pin-label">雷峰塔</text>
+        </g>
+        <g class="pin pin-d1" data-name="河坊街" data-cat="美食" data-price="人均 ¥80" data-hours="全天开放" data-addr="上城区河坊街" transform="translate(300,596)">
+          <circle class="hit" r="20"/><circle r="12" fill="#2b6ef2" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">5</text><text x="16" y="4" class="pin-label">河坊街</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- place card -->
+    <div class="place-card show" id="placeCard">
+      <button class="pc-close" id="pcClose" type="button" aria-label="关闭">×</button>
+      <div class="pc-top">
+        <div class="pc-img"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 18l5-8 4 5 3-4 6 7z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        <div class="pc-body">
+          <div class="pc-title" id="pcName">西泠印社 <span class="pc-rating">★ 4.7</span></div>
+          <div class="pc-sub" id="pcSub"><span>免费</span><span>08:30–17:00</span></div>
+          <div class="pc-addr" id="pcAddr">杭州市西湖区孤山后山路10号</div>
+        </div>
+      </div>
+      <div class="pc-actions">
+        <button class="demo" type="button">设为第 3 站</button>
+        <button class="ghost demo" type="button">收藏</button>
+      </div>
+    </div>
+
+    <div class="ctrl ctrl-2">
+      <button type="button" title="放大" aria-label="放大"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <div class="sep"></div>
+      <button type="button" title="缩小" aria-label="缩小"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="map-attr">
+      <span class="gaode"><span class="gpin"></span>高德地图</span>
+    </div>
+  </section>
+</div>
+
+<div class="menu" id="ctxMenu">
+  <button data-act="编辑" type="button">编辑</button>
+  <button data-act="上移" type="button">上移</button>
+  <button data-act="下移" type="button">下移</button>
+  <button data-act="移到某一天" type="button">移到某一天</button>
+  <button data-act="删除" class="danger" type="button">删除</button>
+</div>
+
+<!-- Edit station modal -->
+<div class="settings-mask" id="editMask"></div>
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-label="编辑站点">
+  <div class="modal-head">
+    <div>
+      <h2>编辑站点</h2>
+      <p id="editPos">第 1 天 · 第 2 站</p>
+    </div>
+    <button class="modal-close" id="editClose" type="button" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="modal-body">
+    <div class="frow"><label for="edName">名称</label><input class="input" id="edName" type="text"></div>
+    <div class="frow"><label for="edTime">到达时间</label><input class="input" id="edTime" type="text" placeholder="如 09:00"></div>
+    <div class="frow"><label for="edStay">建议停留</label><div class="num-wrap"><input class="input" id="edStay" type="number" min="0" step="10" placeholder="分钟"><span class="unit">分钟</span></div></div>
+    <div class="frow"><label for="edFee">费用</label><div class="num-wrap"><input class="input" id="edFee" type="number" min="0" step="1" placeholder="门票或人均"><span class="unit">元</span></div></div>
+    <div class="frow top"><label for="edNote">备注</label><textarea class="input" id="edNote" rows="2"></textarea></div>
+  </div>
+  <div class="modal-foot">
+    <button class="btn-outline" id="editCancel" type="button">取消</button>
+    <button class="btn-confirm" id="editSave" type="button">保存</button>
+  </div>
+</div>
+
+<!-- Move to another day -->
+<div class="move-pop" id="movePop"></div>
+
+<!-- Add stop search modal -->
+<div class="settings-mask" id="searchMask"></div>
+<div class="modal wide" id="searchModal" role="dialog" aria-modal="true" aria-label="添加站点">
+  <div class="modal-head">
+    <div>
+      <h2>添加站点</h2>
+      <p>从高德搜索，加到这一天的最后</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn-confirm" id="searchDone" type="button" style="display:none">完成</button>
+      <button class="modal-close" id="searchClose" type="button" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div class="search-head">
+      <div class="search-input">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="color:#9aa4b2;flex:0 0 auto"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="text" placeholder="搜索地点，如 断桥残雪">
+      </div>
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab on" data-cat="景点" type="button">景点</button>
+      <button class="cat-tab" data-cat="美食" type="button">美食</button>
+      <button class="cat-tab" data-cat="酒店" type="button">酒店</button>
+      <button class="cat-tab" data-cat="购物" type="button">购物</button>
+    </div>
+    <div class="results" id="searchResults"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,r){return (r||document).querySelector(s);};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  var toastEl=$('#toast'), tt=null;
+  function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toastEl.classList.remove('show');},1800); }
+
+  /* ---------- itinerary data (dynamic days) ---------- */
+  var WEEKDAY = ['周二','周三','周四','周五','周六','周日','周一'];
+  var days = [
+    {
+      date:'12月8日 · 周二', title:'第 1 天 · 西湖环线与南山路', freeNote:'',
+      trans:['步行 15 分钟 · 约 1.1 公里','公交 7路 · 约 30 分钟','公交 7路 · 约 25 分钟','步行 10 分钟 · 约 800 米'],
+      list:[
+        {t:'09:00',name:'断桥残雪',cat:'景点',desc:'西湖十景之首，清晨漫步最是清幽',price:'免费',fee:0,stay:'约 40 分钟',stayMin:40},
+        {t:'09:55',name:'平湖秋月茶楼',cat:'美食',desc:'湖畔老茶楼，一壶龙井配杭帮菜',price:'人均 ¥65',fee:65,stay:'约 90 分钟',stayMin:90},
+        {t:'11:55',name:'灵隐寺',cat:'景点',desc:'千年古刹，飞来峰造像不可错过',price:'门票 ¥45',fee:45,stay:'约 2 小时',stayMin:120},
+        {t:'16:00',name:'雷峰塔',cat:'景点',desc:'登塔远眺西湖全景，日落尤佳',price:'门票 ¥40',fee:40,stay:'约 60 分钟',stayMin:60},
+        {t:'17:30',name:'河坊街',cat:'美食',desc:'老字号云集，边逛边尝杭式小吃',price:'人均 ¥80',fee:80,stay:'约 2 小时',stayMin:120}
+      ]
+    },
+    {
+      date:'12月9日 · 周三', title:'第 2 天 · 运河晨雾与老街慢走', freeNote:'下午留空 · 可自由活动或临时加站',
+      trans:['步行 12 分钟 · 约 900 米','步行 8 分钟 · 约 600 米'],
+      list:[
+        {t:'09:00',name:'中国京杭大运河博物馆',cat:'景点',desc:'了解运河千年漕运与市井史',price:'免费',fee:0,stay:'约 90 分钟',stayMin:90},
+        {t:'11:00',name:'小河直街',cat:'景点',desc:'运河边的慢生活老街，照相好去处',price:'免费',fee:0,stay:'约 60 分钟',stayMin:60},
+        {t:'11:50',name:'拱宸桥',cat:'景点',desc:'京杭大运河地标古桥，桥上望船来船往',price:'免费',fee:0,stay:'约 40 分钟',stayMin:40}
+      ]
+    }
+  ];
+  var activeDayTarget = 'overview';
+
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmtStay(m){
+    if(m >= 60){ var h = Math.floor(m/60), r = m % 60; return '约 ' + h + ' 小时' + (r ? (' ' + r + ' 分钟') : ''); }
+    return '约 ' + m + ' 分钟';
+  }
+  function newDay(i){
+    return { date:'12月'+(8+i)+'日 · '+WEEKDAY[i % 7], title:'第 '+(i+1)+' 天', freeNote:'', trans:[], list:[] };
+  }
+  function transIcon(){
+    return '<span class="ti"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v6m0 0l-3 6m3-6l3 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  }
+
+  function timelineHTML(dayIdx){
+    var d = days[dayIdx], list = d.list, out = '';
+    list.forEach(function(s, i){
+      var timeHtml = s.t ? '<span class="st-time">'+esc(s.t)+'</span>' : '';
+      var metaParts = [];
+      if(s.price) metaParts.push('<span><b>'+esc(s.price)+'</b></span>');
+      if(s.stay) metaParts.push('<span>建议停留 <b>'+esc(s.stay)+'</b></span>');
+      var metaHtml = metaParts.length ? '<div class="st-meta">'+metaParts.join('')+'</div>' : '';
+      var descHtml = s.desc ? '<div class="st-desc">'+esc(s.desc)+'</div>' : '';
+      out += '<div class="station">'
+        + '<div class="rail"><span class="num">'+(i+1)+'</span>'+(i<list.length-1?'<span class="vline"></span>':'')+'</div>'
+        + '<div class="st-body"><div class="st-card">'
+        +   '<div class="st-head">'+timeHtml+'<span class="st-name">'+esc(s.name)+'</span>'+(s.cat?'<span class="st-cat">'+esc(s.cat)+'</span>':'')+'<button class="st-more" type="button" data-day="'+dayIdx+'" data-idx="'+i+'" aria-label="更多">···</button></div>'
+        +   descHtml + metaHtml
+        + '</div>';
+      if(i < list.length-1){
+        var txt = (d.trans && d.trans[i]) || '步行 · 约 10 分钟';
+        out += '<div class="transport-line">'+transIcon()+'<span class="dash"></span>'+txt+'</div>';
+      }
+      out += '</div></div>';
+    });
+    if(d.freeNote){ out += '<div class="day-free">'+esc(d.freeNote)+'</div>'; }
+    out += '<button class="add-stop" type="button" data-day="'+dayIdx+'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>添加站点</button>';
+    return out;
+  }
+
+  function renderTabs(){
+    var tabs = document.getElementById('dayTabs');
+    var html = '<button class="dtab'+(activeDayTarget==='overview'?' active':'')+'" data-target="overview" type="button">总览</button>';
+    days.forEach(function(d, i){
+      var isCur = (activeDayTarget === ('day' + (i+1)));
+      html += '<button class="dtab' + (isCur ? ' active' : '') + '" data-target="day'+(i+1)+'" type="button">第 '+(i+1)+' 天</button>';
+    });
+    html += '<button class="dtab-add" type="button" aria-label="新增一天">+</button>';
+    tabs.innerHTML = html;
+  }
+
+  function renderAllDays(){
+    var wrap = document.getElementById('dayList');
+    var html = '';
+    days.forEach(function(d, i){
+      html += '<div class="day-block '+(i%2===0?'d1':'d2')+'" id="day'+(i+1)+'">'
+        + '<div class="db-head"><div><div class="db-date">'+esc(d.date)+'</div><div class="db-title">'+esc(d.title)+'</div></div>'
+        + '<div class="db-actions"><button class="db-act demo" type="button">顺序优化</button><button class="db-act danger demo" type="button">删除这一天</button></div></div>'
+        + '<div class="timeline" id="tl-day'+(i+1)+'">'+timelineHTML(i)+'</div>'
+        + '</div>';
+    });
+    wrap.innerHTML = html;
+    renderTabs();
+  }
+  renderAllDays();
+
+  /* ---------- main tabs ---------- */
+  var paneItin=$('#paneItin'), paneWB=$('#paneWB'), dayTabs=$('#dayTabs');
+  $$('.tm-tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('.tm-tab').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var wb = b.getAttribute('data-tab')==='wb';
+      paneItin.style.display = wb?'none':'';
+      paneWB.style.display = wb?'':'none';
+      dayTabs.style.display = wb?'none':'';
+      $('#midScroll').scrollTop = 0;
+    });
+  });
+
+  /* ---------- day tabs: scroll + highlight map (delegated) ---------- */
+  var mapCanvas=$('#mapCanvas');
+  function setActiveDay(d){
+    d = parseInt(d, 10);
+    mapCanvas.classList.remove('show-d1','show-d2');
+    if(d===1 || d===2) mapCanvas.classList.add('show-d'+d);
+  }
+  $('#dayTabs').addEventListener('click', function(e){
+    var add = e.target.closest('.dtab-add');
+    if(add){ toast('新增一天：演示占位'); return; }
+    var b = e.target.closest('.dtab');
+    if(!b) return;
+    var tgt = b.getAttribute('data-target');
+    activeDayTarget = tgt;
+    $$('#dayTabs .dtab').forEach(function(x){ x.classList.toggle('active', x === b); });
+    var scroll = $('#midScroll');
+    if(tgt === 'overview'){
+      scroll.scrollTo({top:0, behavior:'smooth'});
+      mapCanvas.classList.remove('show-d1','show-d2');
+    } else {
+      var el = document.getElementById(tgt);
+      if(el){ scroll.scrollTo({top: el.offsetTop - 8, behavior:'smooth'}); }
+      setActiveDay(parseInt(tgt.replace('day',''),10));
+    }
+  });
+
+  /* ---------- map day / mode segment ---------- */
+  $$('#mapDaySeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#mapDaySeg button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      setActiveDay(b.getAttribute('data-day'));
+    });
+  });
+  $$('#mapModeSeg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('#mapModeSeg button').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      toast('路线出行方式：'+b.textContent.trim()+'（演示）');
+    });
+  });
+
+  /* ---------- place card + pins ---------- */
+  var placeCard=$('#placeCard');
+  function openPlace(g){
+    var d=g.dataset;
+    $('#pcName').innerHTML = d.name + ' <span class="pc-rating">★ 4.8</span>';
+    $('#pcSub').innerHTML = '<span>'+d.price+'</span><span>'+d.hours+'</span>';
+    $('#pcAddr').textContent = '杭州市'+d.addr;
+    placeCard.classList.add('show');
+  }
+  $$('.pin').forEach(function(g){
+    g.addEventListener('click', function(){ openPlace(g); });
+  });
+  $('#pcClose').addEventListener('click', function(){ placeCard.classList.remove('show'); });
+
+  /* ---------- station ··· menu ---------- */
+  var menu=$('#ctxMenu');
+  var menuAnchor=null, activeStation=null;
+  function closeMenu(){ menu.classList.remove('show'); }
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.st-more') && !e.target.closest('.menu')) closeMenu();
+    if(!e.target.closest('#movePop') && !e.target.closest('.st-more') && !e.target.closest('.menu')) closeMove();
+  });
+  document.addEventListener('click', function(e){
+    var m=e.target.closest('.st-more');
+    if(!m) return;
+    menuAnchor = m;
+    activeStation = { day: parseInt(m.getAttribute('data-day'),10), idx: parseInt(m.getAttribute('data-idx'),10) };
+    var r=m.getBoundingClientRect();
+    menu.style.left = Math.min(r.left, window.innerWidth-140)+'px';
+    menu.style.top = (r.bottom+4)+'px';
+    menu.classList.add('show');
+  });
+  $$('#ctxMenu button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var act = b.getAttribute('data-act');
+      closeMenu();
+      if(!activeStation) return;
+      if(act==='编辑'){ openEdit(activeStation); }
+      else if(act==='移到某一天'){ openMove(activeStation); }
+      else { toast('站点操作「'+act+'」：演示占位'); }
+    });
+  });
+
+  /* ---------- demo buttons (delegated) ---------- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.demo');
+    if(!b) return;
+    if(b.closest('.modal') || b.closest('.move-pop')) return;
+    toast(b.textContent.trim()+'：演示占位');
+  });
+  $$('.mtab').forEach(function(b){ b.addEventListener('click', function(){ toast('地图分类「'+b.textContent.trim()+'」：演示占位'); }); });
+  $$('.ctrl button').forEach(function(b){ b.addEventListener('click', function(){ toast('地图缩放：演示占位'); }); });
+  $$('.mini-more').forEach(function(b){ b.addEventListener('click', function(){ toast('更多：演示占位'); }); });
+  $('#dateChip').addEventListener('click', function(){ toast('设置出发日期：演示占位'); });
+  $('#replanBtn').addEventListener('click', function(){ toast('重新规划：演示占位'); });
+  $('#doneBtn').addEventListener('click', function(){ toast('已保存行程（演示）'); });
+  $('#sendBtn').addEventListener('click', function(){ var v=$('#chatInput').value.trim(); toast(v?('已发送：'+v+'（演示）'):'请输入内容'); if(v) $('#chatInput').value=''; });
+  $('#chatInput').addEventListener('keydown', function(e){ if(e.key==='Enter'){ $('#sendBtn').click(); } });
+
+  /* ---------- edit station modal ---------- */
+  var editMask = $('#editMask'), editModal = $('#editModal');
+  var editDay = 0, editIdx = 0;
+  function openEdit(st){
+    if(!st) return;
+    var d = days[st.day]; if(!d) return;
+    var s = d.list[st.idx]; if(!s) return;
+    editDay = st.day; editIdx = st.idx;
+    $('#editPos').textContent = '第 ' + (st.day+1) + ' 天 · 第 ' + (st.idx+1) + ' 站';
+    $('#edName').value = s.name || '';
+    $('#edTime').value = s.t || '';
+    $('#edStay').value = (s.stayMin != null ? s.stayMin : '');
+    $('#edFee').value = (s.fee != null ? s.fee : '');
+    $('#edNote').value = s.desc || '';
+    editMask.classList.add('open'); editModal.classList.add('open');
+  }
+  function closeEdit(){ editMask.classList.remove('open'); editModal.classList.remove('open'); }
+  $('#editCancel').addEventListener('click', closeEdit);
+  $('#editClose').addEventListener('click', closeEdit);
+  editMask.addEventListener('click', closeEdit);
+  $('#editSave').addEventListener('click', function(){
+    var d = days[editDay]; if(!d || !d.list[editIdx]){ closeEdit(); return; }
+    var s = d.list[editIdx];
+    var name = $('#edName').value.trim(); if(name) s.name = name;
+    s.t = $('#edTime').value.trim();
+    var sm = parseInt($('#edStay').value, 10);
+    if(!isNaN(sm)){ s.stayMin = sm; s.stay = fmtStay(sm); }
+    var fee = parseFloat($('#edFee').value);
+    if(!isNaN(fee)){ s.fee = fee; s.price = fee > 0 ? ('¥' + fee) : '免费'; }
+    s.desc = $('#edNote').value.trim();
+    renderAllDays(); closeEdit(); toast('已保存（演示）');
+  });
+
+  /* ---------- move to another day ---------- */
+  var movePop = $('#movePop'), moveStation = null;
+  function openMove(st){
+    if(!st) return;
+    moveStation = st;
+    var html = '';
+    days.forEach(function(d, i){
+      var cur = (i === st.day);
+      html += '<button type="button" class="' + (cur?'cur':'') + '" data-day="' + i + '"' + (cur?' disabled':'') + '>'
+        + '<span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+        + '第 ' + (i+1) + ' 天</button>';
+    });
+    html += '<div class="mp-sep"></div><button type="button" class="add" data-add="1">＋ 新增一天并移入</button>';
+    movePop.innerHTML = html;
+    var r = menuAnchor ? menuAnchor.getBoundingClientRect() : {left: window.innerWidth/2 - 90, top: 120, bottom: 150};
+    var h = movePop.offsetHeight || 200;
+    var left = Math.min(r.left, window.innerWidth - 196); if(left < 8) left = 8;
+    var top = r.bottom + 6;
+    if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - 6 - h);
+    movePop.style.left = left + 'px'; movePop.style.top = top + 'px';
+    movePop.classList.add('show');
+  }
+  function closeMove(){ movePop.classList.remove('show'); }
+  movePop.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b || b.disabled) return;
+    if(!moveStation){ closeMove(); return; }
+    var from = moveStation.day, idx = moveStation.idx;
+    var station = days[from] && days[from].list[idx];
+    if(!station){ closeMove(); return; }
+    var targetIdx;
+    if(b.getAttribute('data-add')){
+      targetIdx = days.length;
+      days.push(newDay(days.length));
+    } else {
+      targetIdx = parseInt(b.getAttribute('data-day'), 10);
+      if(targetIdx === from){ closeMove(); return; }
+    }
+    days[from].list.splice(idx, 1);
+    days[targetIdx].list.push(station);
+    renderAllDays(); closeMove();
+    toast('已移到第 ' + (targetIdx+1) + ' 天（演示）');
+  });
+
+  /* ---------- add-stop search modal ---------- */
+  var searchMask = $('#searchMask'), searchModal = $('#searchModal');
+  var searchDay = 0, searchCat = '景点', addedNames = {}, searchTimer = null;
+  var POI = {
+    '景点':[
+      {name:'断桥残雪',addr:'西湖区北山街'},
+      {name:'平湖秋月',addr:'西湖区孤山路'},
+      {name:'灵隐寺',addr:'西湖区法云弄1号'},
+      {name:'雷峰塔',addr:'西湖区南山路15号'},
+      {name:'西泠印社',addr:'西湖区孤山后山路10号'},
+      {name:'苏堤春晓',addr:'西湖区苏堤'},
+      {name:'三潭印月',addr:'西湖区小瀛洲'},
+      {name:'六和塔',addr:'西湖区之江路16号'},
+      {name:'九溪烟树',addr:'西湖区九溪路'},
+      {name:'河坊街',addr:'上城区河坊街'}
+    ],
+    '美食':[
+      {name:'外婆家（湖滨店）',addr:'上城区湖滨路'},
+      {name:'楼外楼（孤山路店）',addr:'西湖区孤山路30号'},
+      {name:'知味观（仁和路店）',addr:'上城区仁和路'},
+      {name:'绿茶餐厅（龙井路店）',addr:'西湖区龙井路'},
+      {name:'新白鹿餐厅',addr:'上城区延安路'},
+      {name:'奎元馆',addr:'上城区解放路'}
+    ],
+    '酒店':[
+      {name:'杭州西湖国宾馆',addr:'西湖区杨公堤18号'},
+      {name:'杭州香格里拉饭店',addr:'西湖区北山街78号'},
+      {name:'杭州凯悦酒店',addr:'上城区湖滨路28号'},
+      {name:'桔子水晶酒店（西湖店）',addr:'上城区平海路'},
+      {name:'全季酒店（西湖店）',addr:'上城区中山中路'}
+    ],
+    '购物':[
+      {name:'杭州大厦',addr:'拱墅区武林广场'},
+      {name:'湖滨银泰 in77',addr:'上城区延安路'},
+      {name:'武林银泰',addr:'拱墅区延安路'},
+      {name:'解百购物广场',addr:'上城区延安路'},
+      {name:'河坊街特色小店',addr:'上城区河坊街'}
+    ]
+  };
+  function openSearch(dayIdx){
+    searchDay = dayIdx;
+    activeDayTarget = 'day' + (dayIdx+1);
+    addedNames = {};
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchDone').style.display = 'none';
+    setCat('景点');
+    searchMask.classList.add('open'); searchModal.classList.add('open');
+    setTimeout(function(){ document.getElementById('searchInput').focus(); }, 60);
+  }
+  function closeSearch(){ searchMask.classList.remove('open'); searchModal.classList.remove('open'); }
+  function setCat(cat){
+    searchCat = cat;
+    $$('#catTabs .cat-tab').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-cat') === cat); });
+    renderResults(document.getElementById('searchInput').value);
+  }
+  function renderResults(q){
+    q = (q || '').trim();
+    var box = document.getElementById('searchResults');
+    box.innerHTML = '<div class="res-state"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--blue)"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>正在搜索…</div>';
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      var list = POI[searchCat] || [];
+      var matched = list.filter(function(p){ return !q || p.name.indexOf(q) >= 0 || p.addr.indexOf(q) >= 0; }).slice(0, 8);
+      if(!matched.length){ box.innerHTML = '<div class="res-state">没有找到相关地点，换个写法试试</div>'; return; }
+      box.innerHTML = matched.map(function(p){
+        var added = !!addedNames[p.name];
+        return '<div class="res-row' + (added?' added':'') + '" data-name="' + esc(p.name) + '" data-addr="' + esc(p.addr) + '" data-cat="' + esc(searchCat) + '">'
+          + '<div class="res-body"><div class="res-name">' + esc(p.name) + '</div><div class="res-addr">' + esc(p.addr) + '</div></div>'
+          + '<span class="res-cat">' + esc(searchCat) + '</span>'
+          + '<span class="res-add">' + (added ? '已添加' : '添加') + '</span></div>';
+      }).join('');
+    }, 360);
+  }
+  function addStationTo(dayIdx, name, cat, addr){
+    var d = days[dayIdx]; if(!d) return;
+    d.list.push({ t:'', name:name, cat:cat, desc:'', price:'', fee:0, stay:'', stayMin:null, addr:addr });
+    renderAllDays();
+    addMapPin(dayIdx, d.list.length);
+  }
+  var pinCount = 0;
+  function addMapPin(dayIdx, num){
+    var svg = document.querySelector('#mapCanvas svg'); if(!svg) return;
+    var pos = [[300,300],[340,330],[280,350],[360,360],[320,400],[380,300],[260,320],[400,380],[300,440],[350,470]];
+    var p = pos[pinCount % pos.length]; pinCount++;
+    var color = dayIdx === 0 ? '#2b6ef2' : (dayIdx === 1 ? '#8a5cf0' : '#17a06b');
+    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.setAttribute('class', 'pin pin-add');
+    g.setAttribute('transform', 'translate(' + p[0] + ',' + p[1] + ')');
+    g.innerHTML = '<circle r="11" fill="' + color + '" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + num + '</text>';
+    svg.appendChild(g);
+  }
+  document.getElementById('searchResults').addEventListener('click', function(e){
+    var row = e.target.closest('.res-row'); if(!row || row.classList.contains('added')) return;
+    var name = row.getAttribute('data-name'), addr = row.getAttribute('data-addr'), cat = row.getAttribute('data-cat');
+    addStationTo(searchDay, name, cat, addr);
+    addedNames[name] = true;
+    row.classList.add('added');
+    var btn = row.querySelector('.res-add'); if(btn) btn.textContent = '已添加';
+    document.getElementById('searchDone').style.display = '';
+  });
+  document.getElementById('catTabs').addEventListener('click', function(e){
+    var b = e.target.closest('.cat-tab'); if(b) setCat(b.getAttribute('data-cat'));
+  });
+  document.getElementById('searchInput').addEventListener('input', function(){ renderResults(this.value); });
+  document.getElementById('searchDone').addEventListener('click', closeSearch);
+  document.getElementById('searchClose').addEventListener('click', closeSearch);
+  searchMask.addEventListener('click', closeSearch);
+
+  /* ---------- add-stop opener (delegated) ---------- */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.add-stop'); if(!b) return;
+    openSearch(parseInt(b.getAttribute('data-day'), 10));
+  });
+
+  /* ---------- Esc closes overlays ---------- */
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ closeEdit(); closeSearch(); closeMove(); closeMenu(); }
+  });
+})();
+</script>
+</body>
+</html>

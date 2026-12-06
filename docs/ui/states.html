@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>状态一览 · AI行程助手</title>
+<style>
+:root{
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --line:#e9edf3;
+  --line-soft:#f0f3f7;
+  --line2:#e6eaf1;
+  --ink:#20242e;
+  --ink2:#5a6472;
+  --muted:#9aa4b2;
+  --blue:#2b6ef2;
+  --blue-d:#2560d8;
+  --blue-soft:#eef3ff;
+  --blue-line:#d7e2fb;
+  --violet:#7a64f8;
+  --grad:linear-gradient(96deg,#438afd 0%,#7a64f8 100%);
+  --green:#17a06b;
+  --amber:#d98523;
+  --red:#e5484d;
+  --radius:16px;
+  --shadow-sm:0 1px 2px rgba(24,39,75,.05);
+  --shadow:0 6px 24px -8px rgba(24,39,75,.14);
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);font-size:14px;line-height:1.6;
+  background:linear-gradient(180deg,#e9eefb 0,#edf1f8 170px,#f5f7fa 360px);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+}
+button{font-family:inherit;color:inherit}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:#d7dde7;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#c3cbd8;background-clip:padding-box;border:2px solid transparent}
+
+/* ---------- sheet frame ---------- */
+.sheet{max-width:1200px;margin:0 auto;padding:30px 24px 44px}
+.sheet-head{margin-bottom:6px}
+.sheet-head h1{font-size:26px;font-weight:800;letter-spacing:.2px;margin:0 0 8px}
+.sheet-head p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.65;max-width:76ch}
+
+.zone{margin-top:36px}
+.zone-h{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;padding-bottom:11px;border-bottom:1px solid var(--line2)}
+.zone-h h2{font-size:19px;font-weight:800;letter-spacing:.2px;margin:0}
+.zone-h .zh-sub{font-size:12.5px;color:var(--muted)}
+
+.frames{display:flex;flex-direction:column;gap:18px}
+.frame-row{display:grid;gap:18px;align-items:start}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.frame{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.frame-cap{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line-soft);background:#fcfdff;flex-wrap:wrap}
+.frame-cap .fc-pos{font-size:12.5px;font-weight:700;color:var(--ink)}
+.frame-cap .fc-sep{color:#c3ccd8;font-weight:700}
+.frame-cap .fc-state{font-size:12px;color:var(--muted)}
+.frame-body{padding:16px;background:linear-gradient(180deg,#eef2fb,#f5f7fa);flex:1 1 auto;display:flex;flex-direction:column;gap:12px}
+.frame-body.scrim{background:#e7ebf2}
+.clip{max-width:560px;width:100%}
+.clip-mid{max-width:560px;width:100%}
+
+/* ---------- buttons ---------- */
+.btn-outline{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .18s;white-space:nowrap}
+.btn-outline:hover{background:var(--blue-soft)}
+.btn-ai{border:0;color:#fff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;background:var(--grad);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(96,92,248,.65)}
+.btn-ai:hover{filter:brightness(1.05)}
+.btn-confirm{border:0;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:600;background:var(--blue);color:#fff;cursor:pointer;transition:.16s;white-space:nowrap}
+.btn-confirm:hover{background:var(--blue-d)}
+.btn-danger{border:0;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:600;background:var(--red);color:#fff;cursor:pointer;transition:.16s;white-space:nowrap}
+.btn-danger:hover{background:#d33f43}
+.btn-xs{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .16s}
+.btn-xs:hover{background:var(--blue-soft)}
+.link-btn{border:0;background:none;color:var(--blue-d);font-size:12.5px;font-weight:600;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.link-btn:hover{text-decoration:underline}
+.link-btn.muted{color:var(--muted)}
+.link-btn.muted:hover{color:var(--ink2)}
+
+/* ---------- skeleton shimmer ---------- */
+.sk{background:linear-gradient(90deg,#eef1f6 25%,#e3e8f0 37%,#eef1f6 63%);background-size:400% 100%;animation:sk 1.4s ease infinite;border-radius:7px;display:block}
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.sk-line{height:10px;border-radius:6px}
+
+/* ---------- 1. empty routes ---------- */
+.empty-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--shadow-sm);max-width:400px}
+.empty-art{width:150px;height:100px}
+.empty-card b{font-size:15px;font-weight:800}
+.empty-card p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.65;max-width:34ch}
+.empty-acts{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- 2. route skeleton ---------- */
+.routes-mini h2{font-size:15px;font-weight:700;margin:0 0 10px 2px}
+.sk-row-cards{display:flex;gap:12px;flex-wrap:wrap}
+.sk-route{width:242px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.sk-cover{width:100%;aspect-ratio:16/9;border-radius:0}
+.sk-rc-body{padding:12px;display:flex;flex-direction:column;gap:9px}
+
+/* ---------- 3/14 banners ---------- */
+.banner{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:12px;padding:13px 15px;border:1px solid;gap:12px}
+.banner .b-main{min-width:0}
+.banner .b-title{font-size:13px;font-weight:700;line-height:1.4}
+.banner .b-text{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.55}
+.banner.fail{background:#fdecec;border-color:#f6cccc}
+.banner.fail .b-title{color:#c23a3f}
+.banner .b-acts{display:flex;gap:14px;align-items:center;flex:0 0 auto}
+
+/* ---------- 4. config notices ---------- */
+.notice{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:12px;padding:12px 14px;border:1px solid #f6e2c2;background:#fff7ec}
+.notice .n-main{min-width:0}
+.notice .n-title{font-size:13px;font-weight:700;color:#a86a1a;line-height:1.4}
+.notice .n-text{font-size:12px;color:#a2937c;margin-top:3px;line-height:1.55}
+
+/* ---------- 5. destination autocomplete ---------- */
+.dest-demo{max-width:390px;width:100%}
+.dest-input{display:flex;align-items:center;gap:9px;border:1px solid var(--blue);background:#fff;border-radius:11px;padding:9px 12px;box-shadow:0 0 0 3px rgba(43,110,242,.08)}
+.dest-input .di-ic{color:#8b96a8;display:grid;place-items:center;flex:0 0 auto}
+.dest-input .di-txt{flex:1 1 auto;font-size:13px;font-weight:600;color:var(--ink);min-width:0}
+.dest-input .di-caret{color:#9aa4b2;display:grid;place-items:center;flex:0 0 auto}
+.suggest{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -20px rgba(24,39,75,.3);padding:6px}
+.s-item{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:10px}
+.s-item.on{background:var(--blue-soft)}
+.s-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;background:#f1f4f9;color:#6b7482}
+.s-item.on .s-ic{background:#dfe9ff;color:var(--blue-d)}
+.s-body{min-width:0;flex:1 1 auto}
+.s-name{display:block;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-admin{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.s-tag{flex:0 0 auto;font-size:11px;font-weight:600;color:var(--ink2);background:#f1f4f9;border-radius:6px;padding:2px 8px}
+.s-item.on .s-tag{color:var(--blue-d);background:#dfe9ff}
+.s-hint{display:flex;align-items:center;gap:9px;padding:13px 12px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- 6. route card + menu ---------- */
+.rc-wrap{display:flex;justify-content:center;padding:6px 0 4px}
+.route-card{width:242px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);position:relative}
+.rc-cover{position:relative;aspect-ratio:16/9;background:#dfe7f0;overflow:hidden}
+.rc-cover svg{width:100%;height:100%;display:block}
+.rc-more{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;border:0;background:rgba(255,255,255,.94);color:#5a6472;font-size:15px;line-height:1;letter-spacing:1px;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px -2px rgba(24,39,75,.32)}
+.rc-body{padding:11px 12px 13px}
+.rc-body h3{font-size:13.5px;font-weight:600;line-height:1.35;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-body .meta{font-size:12px;color:var(--ink2);margin:0 0 4px}
+.rc-body .date{font-size:11.5px;color:var(--muted);margin:0}
+.card-menu{position:absolute;top:42px;right:8px;width:132px;background:#fff;border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 30px -12px rgba(24,39,75,.4);padding:5px;z-index:2}
+.card-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:7px 10px;font-size:12.5px;color:var(--ink);cursor:pointer}
+.card-menu button:hover{background:#f4f6fa}
+.card-menu button.danger{color:#d64545}
+
+/* ---------- 7. detail skeleton ---------- */
+.mid-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow-sm)}
+.sk-tabs{display:flex;gap:16px;margin-bottom:16px}
+.sk-tab{height:12px;width:70px;border-radius:6px}
+.sk-ov{height:46px;border-radius:10px;margin-bottom:10px}
+.sk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 20px}
+.sk-stat{height:54px;border-radius:10px}
+.sk-station{display:flex;gap:11px;margin-bottom:14px}
+.sk-dot{width:26px;height:26px;border-radius:50%;flex:0 0 auto}
+.sk-stbody{flex:1 1 auto;padding-top:1px}
+.sk-stcard{height:60px;border-radius:11px}
+
+/* ---------- 8. topbar save states ---------- */
+.tb-mini{display:flex;align-items:center;justify-content:flex-end;gap:10px;background:#fff;border:1px solid var(--line2);border-radius:10px;height:52px;padding:0 14px;box-shadow:var(--shadow-sm)}
+.save-msg{font-size:12.5px;font-weight:600}
+.save-msg.bad{color:#d64545}
+.save-msg.warn{color:#c9772a}
+.save-msg.muted{color:var(--muted);font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.spin{animation:spin 1s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 9. day empty ---------- */
+.db-preview{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow-sm)}
+.db-date2{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.db-title2{font-size:15px;font-weight:700;margin-bottom:14px}
+.day-empty-box{border:1.6px dashed #cdd6e3;border-radius:12px;background:#fbfcfe;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.day-empty-box p{margin:0;font-size:12.5px;color:var(--ink2)}
+.add-stop-inline{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--blue);background:var(--blue-soft);color:var(--blue-d);border-radius:9px;font-size:12.5px;font-weight:600;padding:7px 15px;cursor:pointer}
+.add-stop-inline:hover{background:#e3ecff}
+
+/* ---------- 10. weather ---------- */
+.wx-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow-sm)}
+.wx-title{font-size:13px;font-weight:700;margin-bottom:10px}
+.wx-note{font-size:12.5px;color:var(--ink2);line-height:1.65;margin:0 0 12px}
+.climate-box{background:#f4f7fc;border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#4b5563;line-height:1.6}
+.climate-box b{color:var(--ink);font-weight:700}
+.wx-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 16px;text-align:center}
+.wx-empty .we-txt{font-size:12.5px;color:var(--muted)}
+
+/* ---------- 11. arrival error ---------- */
+.arrive{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow-sm)}
+.arrive-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.arrive-title{font-size:14px;font-weight:800}
+.arrive-hint{font-size:11.5px;color:var(--muted)}
+.arrive-error{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line2);border-radius:10px;background:#fbfcfe;padding:18px}
+.arrive-error .ae-msg{font-size:12.5px;color:var(--ink2)}
+
+/* ---------- 12. map fail ---------- */
+.map-ph{position:relative;border-radius:12px;border:1px solid var(--line2);min-height:300px;display:grid;place-items:center;overflow:hidden;
+  background:
+   repeating-linear-gradient(0deg,transparent 0 37px,rgba(184,204,227,.22) 37px 38px),
+   repeating-linear-gradient(90deg,transparent 0 45px,rgba(184,204,227,.22) 45px 46px),
+   #eef4fb;}
+.mp-in{display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center;padding:24px}
+.mp-title{font-size:14px;font-weight:800;color:var(--ink)}
+.mp-text{font-size:12px;color:var(--muted);max-width:36ch;line-height:1.6}
+.mp-acts{display:flex;gap:10px;margin-top:4px}
+
+/* ---------- 13. delete dialogs ---------- */
+.confirm-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.confirm{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 46px -18px rgba(24,39,75,.35);overflow:hidden}
+.confirm.full{width:400px;max-width:100%}
+.confirm.compact{width:300px;max-width:100%}
+.confirm-head{padding:16px 18px 0}
+.confirm-head b{font-size:15px;font-weight:800}
+.confirm-body{padding:7px 18px 15px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.confirm-foot{display:flex;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--line-soft);background:#fcfdff}
+
+/* ---------- review ---------- */
+.review{margin-top:38px;display:flex;align-items:center;gap:16px;padding:16px 0 4px;border-top:1px solid var(--line2);flex-wrap:wrap}
+.review .rlabel{font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.review .rlinks{display:flex;gap:18px;margin-left:auto}
+.review .rlinks a{color:var(--blue-d);text-decoration:none;font-weight:600;font-size:12.5px}
+.review .rlinks a:hover{text-decoration:underline}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .sheet{padding:20px 14px 34px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .frame-row{gap:14px}
+  .sheet-head h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="sheet-head">
+    <h1>状态一览</h1>
+    <p>空、加载、出错等状态的统一样张，供评审与实现对照。每格按对应的页面组件和真实尺寸裁出一块区域，演示数据均为样例，仅定样式与文案。</p>
+  </header>
+
+  <!-- ============ 首页 ============ -->
+  <section class="zone">
+    <div class="zone-h"><h2>首页</h2><span class="zh-sub">参考首页左栏与地图区</span></div>
+    <div class="frames">
+
+      <!-- 1. 还没有线路 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">我的线路</span><span class="fc-sep">·</span><span class="fc-state">还没有线路</span></div>
+        <div class="frame-body">
+          <div class="clip">
+            <div class="empty-card">
+              <svg class="empty-art" viewBox="0 0 150 100" fill="none" aria-hidden="true">
+                <path d="M16 76 C34 40 58 82 82 54 S112 28 126 40" stroke="#c6d4ec" stroke-width="2.4" stroke-dasharray="4 7" stroke-linecap="round"/>
+                <circle cx="16" cy="76" r="6.5" fill="#c1d3f1"/>
+                <circle cx="82" cy="54" r="6.5" fill="#cfc2f8"/>
+                <g transform="translate(126 26)">
+                  <path d="M0 -14 C-7 -14 -12 -8 -12 -1 C-12 8 0 18 0 18 C0 18 12 8 12 -1 C12 -8 7 -14 0 -14Z" fill="#2b6ef2"/>
+                  <circle cx="0" cy="-2" r="3.4" fill="#fff"/>
+                </g>
+                <g transform="translate(108 16)" fill="#7a64f8">
+                  <path d="M0 0 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z"/>
+                </g>
+              </svg>
+              <b>还没有线路</b>
+              <p>填好目的地和时间，手动创建，或者让 AI 规划第一条线路</p>
+              <div class="empty-acts">
+                <button class="btn-outline" type="button">手动创建线路</button>
+                <button class="btn-ai" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z" fill="#fff"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="#fff"/></svg>AI规划旅程</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 加载中 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">我的线路</span><span class="fc-sep">·</span><span class="fc-state">加载中</span></div>
+        <div class="frame-body">
+          <div class="clip routes-mini">
+            <h2>我的线路</h2>
+            <div class="sk-row-cards">
+              <div class="sk-route">
+                <div class="sk sk-cover"></div>
+                <div class="sk-rc-body"><span class="sk sk-line" style="width:84%"></span><span class="sk sk-line" style="width:56%"></span><span class="sk sk-line" style="width:66%"></span></div>
+              </div>
+              <div class="sk-route">
+                <div class="sk sk-cover"></div>
+                <div class="sk-rc-body"><span class="sk sk-line" style="width:78%"></span><span class="sk sk-line" style="width:50%"></span><span class="sk sk-line" style="width:62%"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 读取失败 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">我的线路</span><span class="fc-sep">·</span><span class="fc-state">读取失败</span></div>
+        <div class="frame-body">
+          <div class="clip routes-mini">
+            <h2>我的线路</h2>
+            <div class="banner fail">
+              <div class="b-main">
+                <div class="b-title">线路读取失败</div>
+                <div class="b-text">连不上后端服务</div>
+              </div>
+              <button class="btn-xs" type="button">重试</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 配置缺失：模型 / 地图 -->
+      <div class="frame-row grid-2">
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">首页表单上方</span><span class="fc-sep">·</span><span class="fc-state">模型未配置</span></div>
+          <div class="frame-body">
+            <div class="notice">
+              <div class="n-main">
+                <div class="n-title">还没有配置模型</div>
+                <div class="n-text">填好接口地址和 Key 之后就能用 AI 规划</div>
+              </div>
+              <button class="link-btn" type="button">去设置</button>
+            </div>
+          </div>
+        </section>
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">首页表单上方</span><span class="fc-sep">·</span><span class="fc-state">地图未配置</span></div>
+          <div class="frame-body">
+            <div class="notice">
+              <div class="n-main">
+                <div class="n-title">地图服务还没有配置</div>
+                <div class="n-text">填好高德 JS API Key 和安全密钥之后才能显示地图</div>
+              </div>
+              <button class="link-btn" type="button">去设置</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 5. 目的地补全：有结果 / 无结果 / 正在搜索 -->
+      <div class="frame-row grid-3">
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">目的地补全</span><span class="fc-sep">·</span><span class="fc-state">有结果</span></div>
+          <div class="frame-body">
+            <div class="dest-demo">
+              <div class="dest-input">
+                <span class="di-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <span class="di-txt">杭州</span>
+                <span class="di-caret"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="suggest">
+                <div class="s-item">
+                  <span class="s-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 20h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 20V10l4-2 4 2v10" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 20V12l4-1.6V20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                  <span class="s-body"><span class="s-name">杭州市</span><span class="s-admin">浙江省</span></span>
+                  <span class="s-tag">城市</span>
+                </div>
+                <div class="s-item on">
+                  <span class="s-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 19l6-9 4 5 3-4 5 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="17" cy="7" r="1.8" stroke="currentColor" stroke-width="1.5"/></svg></span>
+                  <span class="s-body"><span class="s-name">杭州西湖风景名胜区</span><span class="s-admin">浙江省 · 杭州市</span></span>
+                  <span class="s-tag">景点</span>
+                </div>
+                <div class="s-item">
+                  <span class="s-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="13" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M5 10h14M9 20l-2 2M15 20l2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1.1" fill="currentColor"/><circle cx="15" cy="13.5" r="1.1" fill="currentColor"/></svg></span>
+                  <span class="s-body"><span class="s-name">杭州东站</span><span class="s-admin">浙江省 · 杭州市</span></span>
+                  <span class="s-tag">交通</span>
+                </div>
+                <div class="s-item">
+                  <span class="s-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M7 8h10l1 12H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 8a2.5 2.5 0 015 0" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                  <span class="s-body"><span class="s-name">杭州大厦</span><span class="s-admin">浙江省 · 杭州市</span></span>
+                  <span class="s-tag">购物</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">目的地补全</span><span class="fc-sep">·</span><span class="fc-state">无结果</span></div>
+          <div class="frame-body">
+            <div class="dest-demo">
+              <div class="dest-input">
+                <span class="di-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <span class="di-txt">喀纳斯湖</span>
+                <span class="di-caret"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="suggest">
+                <div class="s-hint">没有找到相关地点，换个写法试试</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">目的地补全</span><span class="fc-sep">·</span><span class="fc-state">正在搜索</span></div>
+          <div class="frame-body">
+            <div class="dest-demo">
+              <div class="dest-input">
+                <span class="di-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+                <span class="di-txt">杭州</span>
+                <span class="di-caret"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <div class="suggest">
+                <div class="s-hint"><svg class="spin" width="14" height="14" viewBox="0 0 24 24" fill="none" style="color:var(--blue)"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>正在搜索…</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 6. 线路卡片 · 管理菜单 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">线路卡片</span><span class="fc-sep">·</span><span class="fc-state">管理菜单</span></div>
+        <div class="frame-body">
+          <div class="rc-wrap">
+            <article class="route-card">
+              <div class="rc-cover">
+                <svg viewBox="0 0 242 136" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <rect width="242" height="136" fill="#dce9f4"/>
+                  <circle cx="192" cy="32" r="15" fill="#ffe4ac"/>
+                  <path d="M0 86 q44 -30 92 -8 q54 24 96 -6 q34 -22 54 -4 v70 H0 Z" fill="#c3dceb"/>
+                  <path d="M0 104 q60 -24 118 -4 q66 22 124 -8 v44 H0 Z" fill="#a9cfe2"/>
+                  <path d="M48 102 q20 -18 40 0" stroke="#8fbfd6" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <g stroke="#7fa6bd" stroke-width="1.6" fill="#eaf4fa"><path d="M150 66 l7 -11 7 11 z"/><path d="M157 55 v-7"/></g>
+                  <path d="M0 120 h242 v16 H0 Z" fill="#93c0d8"/>
+                </svg>
+                <button class="rc-more" type="button" aria-label="管理">···</button>
+              </div>
+              <div class="rc-body">
+                <h3>杭州1日漫步西湖，逛河坊街品小吃</h3>
+                <p class="meta">1天 · 10个地点 · 1个城市</p>
+                <p class="date">2026年11月6日 自动保存</p>
+              </div>
+              <div class="card-menu">
+                <button type="button">打开线路</button>
+                <button type="button">编辑名称</button>
+                <button type="button" class="danger">删除</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. 上次规划没完成 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">首页顶部</span><span class="fc-sep">·</span><span class="fc-state">上次规划没完成</span></div>
+        <div class="frame-body">
+          <div class="clip">
+            <div class="banner fail">
+              <div class="b-main">
+                <div class="b-title">上次的规划没有完成</div>
+                <div class="b-text">模型返回的行程没有通过校验</div>
+              </div>
+              <div class="b-acts">
+                <button class="link-btn" type="button">重新规划</button>
+                <button class="link-btn muted" type="button">关闭</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ============ 线路详情页 ============ -->
+  <section class="zone">
+    <div class="zone-h"><h2>线路详情页</h2><span class="zh-sub">参考线路详情页顶栏、中栏与地图区</span></div>
+    <div class="frames">
+
+      <!-- 7. 线路详情 · 加载中 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">线路详情</span><span class="fc-sep">·</span><span class="fc-state">加载中</span></div>
+        <div class="frame-body">
+          <div class="clip-mid mid-panel">
+            <div class="sk-tabs"><span class="sk sk-tab"></span><span class="sk sk-tab" style="width:52px"></span></div>
+            <span class="sk sk-line" style="width:74px;height:15px;margin-bottom:14px"></span>
+            <div class="sk sk-ov"></div>
+            <div class="sk sk-ov"></div>
+            <div class="sk-stats"><span class="sk sk-stat"></span><span class="sk sk-stat"></span><span class="sk sk-stat"></span></div>
+            <div class="sk-station"><span class="sk sk-dot"></span><span class="sk-stbody"><span class="sk sk-stcard"></span></span></div>
+            <div class="sk-station"><span class="sk sk-dot"></span><span class="sk-stbody"><span class="sk sk-stcard"></span></span></div>
+            <div class="sk-station"><span class="sk sk-dot"></span><span class="sk-stbody"><span class="sk sk-stcard"></span></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 顶栏保存提示 · 三种异常 -->
+      <div class="frame-row grid-3">
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">顶栏保存提示</span><span class="fc-sep">·</span><span class="fc-state">保存失败</span></div>
+          <div class="frame-body">
+            <div class="tb-mini">
+              <span class="save-msg bad">保存失败</span>
+              <button class="btn-xs" type="button">重试</button>
+            </div>
+          </div>
+        </section>
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">顶栏保存提示</span><span class="fc-sep">·</span><span class="fc-state">别处改过</span></div>
+          <div class="frame-body">
+            <div class="tb-mini">
+              <span class="save-msg warn">这条线路在别处被改过</span>
+              <button class="btn-xs" type="button">重新加载</button>
+            </div>
+          </div>
+        </section>
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">顶栏保存提示</span><span class="fc-sep">·</span><span class="fc-state">保存中</span></div>
+          <div class="frame-body">
+            <div class="tb-mini">
+              <span class="save-msg muted"><svg class="spin" width="13" height="13" viewBox="0 0 24 24" fill="none" style="color:var(--muted)"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.6" opacity=".3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>正在保存…</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 9. 某一天 · 还没有安排 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">某一天</span><span class="fc-sep">·</span><span class="fc-state">还没有安排</span></div>
+        <div class="frame-body">
+          <div class="clip-mid db-preview">
+            <div class="db-date2">12月9日 · 周三</div>
+            <div class="db-title2">第 2 天 · 运河晨雾与老街慢走</div>
+            <div class="day-empty-box">
+              <p>这一天还没有安排</p>
+              <button class="add-stop-inline" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>添加站点</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 天气 · 两种情况 -->
+      <div class="frame-row grid-2">
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">天气</span><span class="fc-sep">·</span><span class="fc-state">出行日期超出预报范围</span></div>
+          <div class="frame-body">
+            <div class="wx-panel">
+              <div class="wx-title">杭州 · 天气</div>
+              <p class="wx-note">高德只提供 4 天内的预报，12 月 20 日的天气还没出来。</p>
+              <div class="climate-box"><b>常年参考：</b>12 月杭州平均 4~11℃，多阴雨</div>
+            </div>
+          </div>
+        </section>
+        <section class="frame">
+          <div class="frame-cap"><span class="fc-pos">天气</span><span class="fc-sep">·</span><span class="fc-state">天气取不到</span></div>
+          <div class="frame-body">
+            <div class="wx-panel wx-empty">
+              <div class="we-txt">天气暂时取不到</div>
+              <button class="btn-xs" type="button">重试</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 11. 如何到达 · 路线算不出来 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">如何到达</span><span class="fc-sep">·</span><span class="fc-state">路线算不出来</span></div>
+        <div class="frame-body">
+          <div class="clip-mid arrive">
+            <div class="arrive-head">
+              <div class="arrive-title">如何从苏州到杭州</div>
+              <div class="arrive-hint">设置出发地后自动给出</div>
+            </div>
+            <div class="arrive-error">
+              <span class="ae-msg">路线暂时算不出来，稍后再试</span>
+              <button class="btn-xs" type="button">重试</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. 地图 · 加载失败 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">地图</span><span class="fc-sep">·</span><span class="fc-state">加载失败</span></div>
+        <div class="frame-body">
+          <div class="map-ph">
+            <div class="mp-in">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z" stroke="#9db1cf" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="#9db1cf" stroke-width="1.5"/><path d="M4 20L20 4" stroke="#d9484f" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <div class="mp-title">地图加载失败</div>
+              <div class="mp-text">请检查设置里的高德 JS API Key 和安全密钥</div>
+              <div class="mp-acts">
+                <button class="btn-confirm" type="button">重新加载</button>
+                <button class="btn-outline" type="button">打开设置</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. 删除确认 -->
+      <section class="frame">
+        <div class="frame-cap"><span class="fc-pos">删除确认</span><span class="fc-sep">·</span><span class="fc-state">二次确认</span></div>
+        <div class="frame-body scrim">
+          <div class="confirm-wrap">
+            <div class="confirm full">
+              <div class="confirm-head"><b>删除这条线路？</b></div>
+              <div class="confirm-body">删除后无法恢复。</div>
+              <div class="confirm-foot">
+                <button class="btn-outline" type="button">取消</button>
+                <button class="btn-danger" type="button">删除</button>
+              </div>
+            </div>
+            <div class="confirm compact">
+              <div class="confirm-head"><b>删除这一站？</b></div>
+              <div class="confirm-body">之后还可以重新添加。</div>
+              <div class="confirm-foot">
+                <button class="btn-outline" type="button">取消</button>
+                <button class="btn-danger" type="button">删除</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <nav class="review" aria-label="评审导航">
+    <span class="rlabel">评审导航</span>
+    <div class="rlinks">
+      <a href="index.html">首页</a>
+      <a href="itinerary.html">行程页</a>
+      <a href="planning.html">规划页</a>
+    </div>
+  </nav>
+</main>
+</body>
+</html>

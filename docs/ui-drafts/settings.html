@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设置 · AI行程助手</title>
+<link rel="stylesheet" href="prototype-assets/app.css">
+</head>
+<body class="has-review">
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 15.8 10.2 11.2 6 9.4l4.2-1.8z" fill="#fff"/><circle cx="18.5" cy="17" r="1.6" fill="#fff"/><circle cx="6" cy="17.5" r="1.2" fill="#fff"/></svg>
+      </span>
+      <h1><span class="ai">AI</span>行程助手</h1>
+      <span class="grow"></span>
+      <button class="icon-btn" type="button" title="设置" aria-label="设置"><i data-icon="gear"></i></button>
+    </div>
+
+    <div class="plan-card">
+      <div class="dep-chip">
+        <span class="lbl">出发地</span><span>苏州</span>
+        <button class="x" type="button" aria-label="移除出发地苏州">×</button>
+      </div>
+
+      <div class="field-row">
+        <button class="field" type="button">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <span class="txt"><span class="lbl">目的地</span><span class="ph filled">杭州</span></span>
+        </button>
+        <button class="field" type="button">
+          <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span class="txt"><span class="lbl">日期/时间</span><span class="ph filled">12月8日 – 12月9日</span></span>
+        </button>
+      </div>
+
+      <div class="pref-row">
+        <button class="pref-toggle" type="button">
+          <span class="heart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.6-7-9.5A3.9 3.9 0 0112 7a3.9 3.9 0 017 3.5C19 15.4 12 20 12 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <span>旅行偏好</span>
+          <span class="pref-sum">自然风光 · 节奏宽松 · 与家人同行</span>
+          <span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+        <div class="plan-actions">
+          <button class="btn-outline" type="button">手动创建线路</button>
+          <button class="btn-ai" type="button"><i data-icon="spark"></i>AI规划旅程</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="routes">
+      <h2>我的线路</h2>
+      <div class="route-row">
+        <article class="route-card" tabindex="0">
+          <div class="cover cover-ph">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="180" fill="#cfe6f6"/>
+              <circle cx="252" cy="42" r="18" fill="#ffe9a8"/>
+              <path d="M0 98 L72 38 L134 92 L194 54 L262 106 L320 68 V180 H0 Z" fill="#8fb99a" opacity=".9"/>
+              <path d="M0 114 Q80 98 160 118 T320 112 V180 H0 Z" fill="#8cc3e6"/>
+              <path d="M0 146 Q90 134 180 150 T320 144 V180 H0 Z" fill="#bfe0f3"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="badges"><span class="tag ai"><i data-icon="spark"></i><span class="lb">AI规划</span></span></div>
+            <h3>杭州 2 日：西湖环线、灵隐祈福与运河夜色</h3>
+            <p class="meta">2天 · 12个地点</p>
+            <p class="date">2026年12月8日 自动保存</p>
+          </div>
+        </article>
+
+        <article class="route-card" tabindex="0">
+          <div class="cover cover-ph">
+            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="320" height="180" fill="#e4eee2"/>
+              <path d="M0 118 Q40 70 96 104 T200 96 T320 110 V180 H0 Z" fill="#a9c9a4"/>
+              <path d="M0 136 Q80 120 160 140 T320 134 V180 H0 Z" fill="#c9dfd6"/>
+              <path d="M196 74 h34 v50 h-34 z M203 74 v-12 h20 v12" fill="#fff" opacity=".85"/>
+              <path d="M238 124 h30 M190 124 h-16" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="badges"><span class="tag manual">手动创建</span><span class="tag warn"><span class="dot"></span>有改动未保存</span></div>
+            <h3>苏州园林一日</h3>
+            <p class="meta">1天 · 4个地点</p>
+            <p class="date">刚刚编辑</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </aside>
+
+  <main class="map-wrap">
+    <div class="map" aria-label="目的地城市地图示意">
+      <svg id="mapSvg" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid slice"></svg>
+    </div>
+
+    <div class="map-tabs">
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 18l5-12 4 6 3-4 6 10z" fill="#2fae7a"/></svg></span>景点</button>
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 15v-3a2 2 0 012-2h14a2 2 0 012 2v3M3 15h18M6 15v3M18 15v3" stroke="#2b6ef2" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M5 10V8a2 2 0 012-2h10a2 2 0 012 2v2" stroke="#2b6ef2" stroke-width="1.7" fill="none"/></svg></span>酒店</button>
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M6 3v8M6 11c0 4 2 6 4 10M16 3c-2 0-3 3-3 6s2 4 3 4 3-1 3-4-1-6-3-6zM16 13v8" stroke="#f5893d" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>美食</button>
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M7 8h10l1 12H6z" fill="none" stroke="#e866a6" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.5 8a2.5 2.5 0 015 0" stroke="#e866a6" stroke-width="1.7" fill="none"/></svg></span>购物</button>
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M2 13l20-7-8 20-2.6-8.4z" fill="#7a64f8"/></svg></span>机场</button>
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3.4" fill="none" stroke="#4b6cf5" stroke-width="1.7"/><path d="M5 10h14M9 20l-2 2M15 20l2 2" stroke="#4b6cf5" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="13.5" r="1.2" fill="#4b6cf5"/><circle cx="15" cy="13.5" r="1.2" fill="#4b6cf5"/></svg></span>火车站</button>
+      <button class="mtab" type="button"><span class="mi"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-9.5A3.9 3.9 0 0112 7a3.9 3.9 0 017 3.5C19 15.4 12 20 12 20z" fill="#e5484d"/></svg></span>收藏</button>
+    </div>
+
+    <div class="ctrl ctrl-1">
+      <button type="button" title="图层" aria-label="图层"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 4l8 4-8 4-8-4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <div class="sep"></div>
+      <button type="button" title="定位" aria-label="定位"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="ctrl ctrl-2">
+      <button type="button" title="放大" aria-label="放大"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <div class="sep"></div>
+      <button type="button" title="缩小" aria-label="缩小"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="map-attr">
+      <span class="amap-attr">高德地图</span>
+      <span class="scale"><span class="bar"></span>5 公里</span>
+    </div>
+  </main>
+</div>
+
+<div class="modal-wrap">
+  <div class="mask"></div>
+  <div class="modal" role="dialog" aria-label="设置">
+    <div class="modal-head">
+      <div>
+        <h2>设置</h2>
+        <p>模型与地图服务。配置保存在本机，不会进入版本库。</p>
+      </div>
+      <button class="icon-btn" type="button" title="关闭" aria-label="关闭"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="modal-body">
+      <div class="fs">
+        <div class="fh"><span class="ic" style="color:#7a64f8"><i data-icon="spark"></i></span>模型</div>
+        <div class="frow">
+          <label for="llmUrl">接口地址</label>
+          <div class="wrap"><input class="input mono" id="llmUrl" value="http://localhost:8787/v1"></div>
+        </div>
+        <div class="frow">
+          <label for="llmKey">API Key</label>
+          <div class="wrap">
+            <div class="input-wrap">
+              <input class="input mono" id="llmKey" type="password" value="demo-key-0000004d8a">
+              <button class="eye" type="button" title="显示密钥" aria-label="显示密钥"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="frow">
+          <label for="llmModel">模型</label>
+          <div class="wrap">
+            <input class="input mono" id="llmModel" value="gpt-4o-mini">
+            <button class="btn-outline sm" type="button">刷新列表</button>
+          </div>
+        </div>
+        <div class="status"><span class="dot"></span>连接正常，响应 0.8 秒</div>
+      </div>
+
+      <div class="fs">
+        <div class="fh"><span class="ic" style="color:#2b6ef2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/></svg></span>高德地图</div>
+        <div class="frow">
+          <label for="amapWeb">Web 服务 Key</label>
+          <div class="wrap">
+            <div class="input-wrap">
+              <input class="input mono" id="amapWeb" type="password" value="demo-key-000000a1c9">
+              <button class="eye" type="button" title="显示密钥" aria-label="显示密钥"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="frow">
+          <label for="amapSig">数字签名私钥</label>
+          <div class="wrap"><input class="input mono" id="amapSig" placeholder="选填。2021-12 之后申请的 Key 必填"></div>
+        </div>
+        <div class="frow">
+          <label for="amapJs">JS API Key</label>
+          <div class="wrap">
+            <div class="input-wrap">
+              <input class="input mono" id="amapJs" type="password" value="demo-key-0000007e20">
+              <button class="eye" type="button" title="显示密钥" aria-label="显示密钥"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="frow">
+          <label for="amapCode">安全密钥</label>
+          <div class="wrap">
+            <div class="input-wrap">
+              <input class="input mono" id="amapCode" type="password" value="demo-code-0000c3d1">
+              <button class="eye" type="button" title="显示密钥" aria-label="显示密钥"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <div class="note">留空表示沿用 .env 里的配置。保存后密钥只回传掩码，不会明文显示。</div>
+      <button class="link" type="button">恢复为 .env 配置</button>
+      <button class="btn-outline" type="button">测试连接</button>
+      <button class="btn-confirm" type="button">保存</button>
+    </div>
+  </div>
+</div>
+
+<nav class="review" id="review"></nav>
+
+<script src="prototype-assets/demo.js"></script>
+<script>
+  Demo.paintPlanningMap(document.getElementById('mapSvg'), { city: true });
+  Demo.review(document.getElementById('review'), 'settings.html');
+  Demo.fillIcons();
+</script>
+</body>
+</html>
