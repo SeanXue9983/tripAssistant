@@ -5,7 +5,7 @@ type FetchStub = (...args: never[]) => Promise<Response>;
 
 const asFetch = (stub: FetchStub) => stub as unknown as typeof fetch;
 
-const llm = { apiKey: 'secret-key', baseUrl: 'http://127.0.0.1:3425/v1', model: 'm1', timeoutMs: 1000 };
+const llm = { apiKey: 'secret-key', baseUrl: 'http://127.0.0.1:8787/v1', model: 'm1', timeoutMs: 1000 };
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -18,7 +18,7 @@ describe('testLlm', () => {
 
   it('请求的是模型列表，并带上 API Key', async () => {
     const fetch = vi.fn(async (input: string, init?: RequestInit) => {
-      expect(input).toBe('http://127.0.0.1:3425/v1/models');
+      expect(input).toBe('http://127.0.0.1:8787/v1/models');
       expect(init?.headers).toEqual({ authorization: 'Bearer secret-key' });
       return json({ data: [{ id: 'm1' }] });
     });

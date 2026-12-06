@@ -16,7 +16,7 @@ describe('loadSettings', () => {
   it('读取模型与高德配置并整理格式', () => {
     const settings = loadSettings({
       LLM_API_KEY: ' k ',
-      LLM_BASE_URL: 'http://127.0.0.1:3425/v1/',
+      LLM_BASE_URL: 'http://127.0.0.1:8787/v1/',
       LLM_MODEL_ID: 'm',
       LLM_TIMEOUT: '30',
       AMAP_WEB_KEY: 'w',
@@ -25,7 +25,7 @@ describe('loadSettings', () => {
       CORS_ORIGINS: 'http://a, http://b,,',
       PORT: 'abc',
     });
-    expect(settings.llm).toEqual({ apiKey: 'k', baseUrl: 'http://127.0.0.1:3425/v1', model: 'm', timeoutMs: 30_000 });
+    expect(settings.llm).toEqual({ apiKey: 'k', baseUrl: 'http://127.0.0.1:8787/v1', model: 'm', timeoutMs: 30_000 });
     expect(settings.amap).toMatchObject({ webKey: 'w', jsKey: 'j', securityCode: 'c' });
     expect(settings.corsOrigins).toEqual(['http://a', 'http://b']);
     expect(settings.port).toBe(8000);

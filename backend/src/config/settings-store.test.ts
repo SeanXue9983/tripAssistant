@@ -92,7 +92,7 @@ describe('SettingsStore', () => {
   it('接口地址去掉末尾的斜杠，空白值回到 .env', () => {
     const store = new SettingsStore(base, file);
 
-    expect(store.update({ llm: { baseUrl: 'http://127.0.0.1:3425/v1//' } }).llm.baseUrl).toBe('http://127.0.0.1:3425/v1');
+    expect(store.update({ llm: { baseUrl: 'http://127.0.0.1:8787/v1//' } }).llm.baseUrl).toBe('http://127.0.0.1:8787/v1');
     expect(store.update({ llm: { baseUrl: '   ' } }).llm.baseUrl).toBe('http://127.0.0.1:9/v1');
   });
 
